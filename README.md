@@ -1,32 +1,16 @@
-<h1 align="center">Language-Translator</h1>
-<h1>Introduction</h1>
-<h4>The Simple Language Translator Program is a command-line application designed to translate text from one language to another. It utilizes a user-friendly interface and relies on an external translation API to perform the translation. This documentation provides a detailed overview of the program, its features, setup instructions, and usage guidelines.
+# React + Vite
 
-</h4>
-<hr>
-<h1>Features
-</h1>
-<h4>
-  1. Language Translation: The program can translate text from a source language to a target language using an external translation service.
-<br>
-  2. Supported Languages: The translator supports a wide range of languages, allowing users to translate text between various language pairs.
-<br>
-  3. Easy-to-use Interface: The command-line interface (CLI) offers a simple and intuitive way for users to interact with the program.
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-</h4>
-<hr>
+Currently, two official plugins are available:
 
-<h1>System Requirements
-</h1>
-<h4>
-The Simple Language Translator Program is designed to be compatible with various operating systems, including Windows, macOS, and Linux. To run the application, ensure that you have the following installed on your system:
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-<br>
-<br>
+## React Compiler
 
-1. Python 3.x: The program is implemented in Python, so you need Python 3.x installed on your machine.
-<br>
-2.Internet Connection: As the translator uses an external API for language translation, an active internet connection is required.
-</h4>
-<hr>
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
