@@ -1,3 +1,5 @@
+import { resolveAsset } from "../utils/assets";
+
 export default function About({ about, meta }) {
   return (
     <section className="animate-in">
@@ -42,7 +44,7 @@ export default function About({ about, meta }) {
         {/* Right — image */}
         {meta.profilePic && (
           <div className="about-img-wrap" style={{ animationDelay: "200ms" }}>
-            <img src={meta.profilePic} alt={meta.name} className="about-img" />
+            <img src={resolveAsset(meta.profilePic)} alt={meta.name} className="about-img" />
             <div className="about-img-label">{meta.name}</div>
           </div>
         )}
