@@ -1,6 +1,6 @@
 {
   "meta": {
-    "name": "Khalid",
+    "name": "Sohail Akhtar",
     "title": "Android Developer",
     "location": "Bangalore, India",
     "tagline": "I build apps, break them confidently, fix them reluctantly, and ship them before anyone notices.",
@@ -506,7 +506,7 @@
     },
     "identity": {
       "eyebrow": "DEVELOPER DOSSIER",
-      "nameLockup": "Khalid",
+      "nameLockup": "Sohail Akhtar",
       "roleLine": "ANDROID DEVELOPER",
       "descriptor": "I build apps, break them confidently, fix them reluctantly.",
       "dossier": [
@@ -742,11 +742,11 @@
     "finale": {
       "closingLine": "THE DOSSIER ENDS. THE WORK DOESN'T.",
       "subline": "Available: July 2026",
-      "ctaPrimary": "EMAIL KHALID",
+      "ctaPrimary": "EMAIL SOHAIL",
       "contactOrder": ["Email", "LinkedIn", "GitHub", "Twitter"]
     },
     "endCredits": [
-      { "role": "NAME", "name": "Khalid" },
+      { "role": "NAME", "name": "Sohail Akhtar" },
       { "role": "ROLE", "name": "Android Developer" },
       { "role": "CURRENT", "name": "Juspay (via Codingmart)" },
       { "role": "ORIGIN", "name": "Raxaul, Bihar" },

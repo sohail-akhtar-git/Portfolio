@@ -5,20 +5,14 @@ import data from "../data/data.json";
 export default function Intro({ meta }) {
   const [showAdvice, setShowAdvice] = useState(false);
 
-  const [first, ...rest] = meta.name.split(" ");
-
   return (
     <section className="section-intro animate-in">
       <div className="intro-eyebrow">{meta.title} · {meta.location}</div>
 
       <h1 className="intro-name">
-        <span>{first}</span>
-        {rest.length > 0 && (
-          <>
-            <br />
-            <span className="name-accent">{rest.join(" ")}</span>
-          </>
-        )}
+        <span>{meta.name.split(" ")[0]}</span>
+        <br />
+        <span className="name-accent">{meta.name.split(" ")[1]}</span>
       </h1>
 
       <p className="intro-tagline">{meta.tagline}</p>
