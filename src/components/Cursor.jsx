@@ -13,6 +13,28 @@ export default function Cursor() {
     const target = { x: -100, y: -100 };
     const pos = { x: -100, y: -100 };
     let raf = 0;
+    let magnet = null;
+
+    // [data-magnetic] elements lean toward the pointer; their label leans a little further.
+    const release = () => {
+      if (!magnet) return;
+      magnet.style.transform = "";
+      if (magnet.firstElementChild) magnet.firstElementChild.style.transform = "";
+      magnet.classList.remove("magnet-active");
+      magnet = null;
+    };
+    const pull = (e) => {
+      const el = reduced ? null : e.target.closest?.("[data-magnetic]");
+      if (el !== magnet) release();
+      if (!el) return;
+      magnet = el;
+      el.classList.add("magnet-active");
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      el.style.transform = `translate(${dx * 0.3}px, ${dy * 0.3}px)`;
+      if (el.firstElementChild) el.firstElementChild.style.transform = `translate(${dx * 0.12}px, ${dy * 0.12}px)`;
+    };
 
     // Eased follow; snaps instantly when reduced motion is requested.
     const tick = () => {
@@ -27,8 +49,9 @@ export default function Cursor() {
       target.x = e.clientX;
       target.y = e.clientY;
       cursor.classList.add("visible");
+      pull(e);
     };
-    const leave = () => cursor.classList.remove("visible");
+    const leave = () => { cursor.classList.remove("visible"); release(); };
 
     // Delegated, so elements mounted after this effect (sections, modals) also expand it.
     const over = (e) => cursor.classList.toggle("expand", !!e.target.closest?.(HOVER_TARGETS));
@@ -44,6 +67,7 @@ export default function Cursor() {
 
     return () => {
       cancelAnimationFrame(raf);
+      release();
       window.removeEventListener("mousemove", move);
       document.removeEventListener("mouseleave", leave);
       document.removeEventListener("mouseover", over);

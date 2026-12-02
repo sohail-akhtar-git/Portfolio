@@ -5,6 +5,7 @@ import CinematicLoader from "./cinematic/CinematicLoader";
 import Cursor from "./components/Cursor";
 import TitleCard from "./components/TitleCard";
 import ChapterRail from "./components/ChapterRail";
+import { CHAPTERS } from "./data/chapters";
 import EasterEggs, { Toast } from "./components/EasterEggs";
 import HelpScreen from "./components/HelpScreen";
 import Intro from "./components/Intro";
@@ -136,14 +137,19 @@ export default function App() {
 
   const showToast = useCallback((t) => setToast(t), []);
 
+  const [curtainLabel, setCurtainLabel] = useState("");
+
+  // A curtain covers the stage, the chapter swaps underneath, then the curtain lifts.
   const navigateTo = useCallback((next) => {
     if (next === current || phase !== "idle") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setCurtainLabel(CHAPTERS[next]?.label ?? "");
     setPhase("fadeOut");
     setTimeout(() => {
       setCurrent(next);
       setPhase("fadeIn");
-      setTimeout(() => setPhase("idle"), 400);
-    }, 300);
+      setTimeout(() => setPhase("idle"), reduced ? 150 : 750);
+    }, reduced ? 150 : 600);
   }, [current, phase]);
 
   // Still here — after 4 unique sections
@@ -258,6 +264,10 @@ export default function App() {
             </div>
           </div>
 
+
+          <div className={`curtain${phase === "idle" ? "" : ` curtain--${phase}`}`} aria-hidden>
+            <span className="curtain-label">{curtainLabel}</span>
+          </div>
 
           <main ref={stageRef} className={`section-stage${phase === "fadeOut" ? " stage--out" : ""}${phase === "fadeIn" ? " stage--in" : ""}`}>
             <SectionComponent />

@@ -7,7 +7,7 @@
     "available": true,
     "availabilitySlot": "July 2026",
     "coffeeCount": 847,
-    "profilePic": "./src/assets/profile.png",
+    "profilePic": "./src/assets/profile.webp",
     "resume": "/assets/resume.pdf",
     "introVideo": "https://test-videos.co.uk/vids/bigbuckbunny/mkv/1080/Big_Buck_Bunny_1080_10s_5MB.mkv"
   },
@@ -98,7 +98,7 @@
       ],
       "year": 2024,
       "link": "https://juspay.in/",
-      "image": "./src/assets/profile.png",
+      "image": "./src/assets/profile.webp",
       "featured": true,
       "detail": {
         "type": "Company Project \u2014 Juspay",
@@ -137,7 +137,7 @@
       ],
       "year": 2023,
       "link": null,
-      "image": "./src/assets/profile.png",
+      "image": "./src/assets/profile.webp",
       "featured": true,
       "detail": {
         "type": "Personal Project \u2014 Solo",
@@ -175,7 +175,7 @@
       ],
       "year": 2024,
       "link": null,
-      "image": "./src/assets/profile.png",
+      "image": "./src/assets/profile.webp",
       "featured": true,
       "detail": {
         "type": "Internal Tool \u2014 Juspay",
@@ -213,7 +213,7 @@
       ],
       "year": 2023,
       "link": null,
-      "image": "./src/assets/profile.png",
+      "image": "./src/assets/profile.webp",
       "featured": false,
       "detail": {
         "type": "Personal Project \u2014 Solo",
@@ -251,7 +251,7 @@
       ],
       "year": 2024,
       "link": null,
-      "image": "./src/assets/profile.png",
+      "image": "./src/assets/profile.webp",
       "featured": false,
       "detail": {
         "type": "Research Prototype \u2014 Solo",
@@ -286,7 +286,7 @@
       ],
       "year": 2025,
       "link": null,
-      "image": "./src/assets/profile.png",
+      "image": "./src/assets/profile.webp",
       "featured": false,
       "detail": {
         "type": "Personal Project \u2014 Solo",
