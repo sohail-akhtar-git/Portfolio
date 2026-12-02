@@ -7,7 +7,7 @@ export default function Contact({ contact, meta }) {
   return (
     <section className="animate-in">
       <h2 className="contact-headline">
-        Let's<br /><span>Build</span><br />Something.
+        <span className="line"><span>Let’s</span></span><span className="line"><span><em>build</em> something.</span></span>
       </h2>
 
       <div className="contact-links">
@@ -32,14 +32,14 @@ export default function Contact({ contact, meta }) {
         onClick={() => setShowRefuses(true)}
         data-hover
       >
-        // things I won't do
+        Things I won't do
       </button>
 
       {showRefuses && (
         <div className="help-overlay" onClick={() => setShowRefuses(false)}>
           <div className="help-box" onClick={e => e.stopPropagation()}>
             <button className="paywall-close" onClick={() => setShowRefuses(false)}>✕</button>
-            <p className="refuses-eyebrow">// hard limits</p>
+            <p className="refuses-eyebrow">Hard limits</p>
             <h2 className="paywall-title" style={{ fontSize: "28px", marginBottom: "24px" }}>
               Things I Won't Do
             </h2>

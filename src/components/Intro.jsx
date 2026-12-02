@@ -4,55 +4,63 @@ import data from "../data/data.json";
 
 export default function Intro({ meta }) {
   const [showAdvice, setShowAdvice] = useState(false);
+  const [first, ...rest] = meta.name.split(" ");
 
   return (
     <section className="section-intro animate-in">
-      <div className="intro-eyebrow">{meta.title} · {meta.location}</div>
+      <div className="intro-eyebrow">
+        <span>{meta.title}</span>
+        <span className="intro-eyebrow-sep" />
+        <span>{meta.location}</span>
+      </div>
 
       <h1 className="intro-name">
-        <span>{meta.name.split(" ")[0]}</span>
-        <br />
-        <span className="name-accent">{meta.name.split(" ")[1]}</span>
+        <span className="line"><span>{first}</span></span>
+        {rest.length > 0 && (
+          <span className="line"><span className="name-accent">{rest.join(" ")}</span></span>
+        )}
       </h1>
 
       <p className="intro-tagline">{meta.tagline}</p>
 
-      <div className="intro-meta">
-        <div className="meta-pill">Android · Kotlin · Java</div>
+      <dl className="intro-meta">
+        <div className="meta-pill">
+          <dt>Focus</dt>
+          <dd>Android · Kotlin · Java</dd>
+        </div>
         {meta.available && (
-          <div className="meta-pill meta-pill--available">● Available for Work</div>
-        )}
-        <div className="meta-pill">{meta.location}</div>
-      </div>
-
-      {/* Availability + Coffee row */}
-      <div className="intro-status-row">
-        {meta.availabilitySlot && (
-          <div className="availability-line">
-            <span className="avail-dot" />
-            Taking on new projects — next slot opens <em>{meta.availabilitySlot}</em>
+          <div className="meta-pill meta-pill--available">
+            <dt>Status</dt>
+            <dd>
+              <span className="avail-dot" />
+              {meta.availabilitySlot ? <>Next slot <em>{meta.availabilitySlot}</em></> : "Available for work"}
+            </dd>
           </div>
         )}
+        <div className="meta-pill">
+          <dt>Based in</dt>
+          <dd>{meta.location}</dd>
+        </div>
         {meta.coffeeCount && (
-          <div className="coffee-counter">
-            built on ☕ × {meta.coffeeCount.toLocaleString()}
+          <div className="meta-pill coffee-counter">
+            <dt>Fuel</dt>
+            <dd>☕ × {meta.coffeeCount.toLocaleString()}</dd>
           </div>
         )}
-      </div>
-      
+      </dl>
+
       <div className="intro-status-row">
         {meta.resume && (
-          <a href={meta.resume} className="resume-link" target="_blank" rel="noreferrer" data-hover>
-            Download Resume <span>↗</span>
+          <a href={meta.resume} className="resume-link resume-link--primary" target="_blank" rel="noreferrer" data-hover>
+            Download résumé <span aria-hidden>↗</span>
           </a>
         )}
 
-        {/* Dev Advice — subtle, below resume */}
+        {/* Dev Advice — subtle, next to resume */}
         <button className="resume-link" onClick={() => setShowAdvice(true)} data-hover>
-        // need advice?
+          Need advice?
         </button>
       </div>
-
 
       {showAdvice && <DevAdvicePopup advice={data.advice} onClose={() => setShowAdvice(false)} />}
 

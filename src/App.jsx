@@ -64,6 +64,12 @@ export default function App() {
   const [showStillHere, setShowStillHere] = useState(false);
 
   const sectionsVisited = useRef(new Set());
+  const stageRef = useRef(null);
+
+  // Each chapter starts at its top, not wherever the previous one was scrolled to.
+  useEffect(() => {
+    if (stageRef.current) stageRef.current.scrollTop = 0;
+  }, [current]);
 
   // Preload and cache intro video if network speed is good
   useEffect(() => {
@@ -229,7 +235,7 @@ export default function App() {
           />
 
           <div className="corner-controls">
-            <button className="corner-btn corner-btn--help" onClick={() => setShowHelp(true)} data-hover>?</button>
+            <button className="corner-btn corner-btn--help" onClick={() => setShowHelp(true)} aria-label="Help and shortcuts" data-hover>?</button>
             <button className="corner-btn corner-btn--intro" onClick={() => setShowIntroVideo(true)} data-hover>▶ Intro</button>
             {data.cinematic && (
               <button
@@ -253,11 +259,11 @@ export default function App() {
           </div>
 
 
-          <main className={`section-stage${phase === "fadeOut" ? " stage--out" : ""}${phase === "fadeIn" ? " stage--in" : ""}`}>
+          <main ref={stageRef} className={`section-stage${phase === "fadeOut" ? " stage--out" : ""}${phase === "fadeIn" ? " stage--in" : ""}`}>
             <SectionComponent />
             <div className="arrow-nav">
-              <button className="arrow-btn" onClick={() => navigateTo(Math.max(current - 1, 0))} disabled={current === 0} data-hover>↑</button>
-              <button className="arrow-btn" onClick={() => navigateTo(Math.min(current + 1, TOTAL - 1))} disabled={current === TOTAL - 1} data-hover>↓</button>
+              <button className="arrow-btn" onClick={() => navigateTo(Math.max(current - 1, 0))} disabled={current === 0} aria-label="Previous chapter" data-hover>↑</button>
+              <button className="arrow-btn" onClick={() => navigateTo(Math.min(current + 1, TOTAL - 1))} disabled={current === TOTAL - 1} aria-label="Next chapter" data-hover>↓</button>
             </div>
           </main>
 
@@ -339,7 +345,7 @@ function KonamiModal({ onClose, onNavigate }) {
     <div className="paywall-overlay" onClick={onClose}>
       <div className="konami-box" onClick={e => e.stopPropagation()}>
         <button className="paywall-close" onClick={onClose}>✕</button>
-        <p className="refuses-eyebrow">// ↑↑↓↓←→←→BA — you found it 🎮</p>
+        <p className="refuses-eyebrow">↑↑↓↓←→←→BA — you found it 🎮</p>
         <h2 className="konami-title">The Unfiltered<br />Build Log</h2>
         <p className="konami-sub">Things that actually happened. Not on the resume.</p>
         <ul className="buildlog-list">

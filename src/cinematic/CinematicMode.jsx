@@ -15,6 +15,7 @@ import Career from "./scenes/Career";
 import OffDuty from "./scenes/OffDuty";
 import Finale from "./scenes/Finale";
 import Credits from "./scenes/Credits";
+import "@fontsource/bebas-neue";
 import "./cinematic.css";
 
 const SOUND_KEY = "cine-sound";

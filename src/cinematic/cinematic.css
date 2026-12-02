@@ -10,8 +10,8 @@
   --c-mute: rgba(242, 240, 235, 0.52);
   --c-dim: rgba(242, 240, 235, 0.28);
   --c-line: rgba(242, 240, 235, 0.12);
-  --f-display: 'Bebas Neue', sans-serif;
-  --f-mono: 'JetBrains Mono', monospace;
+  --f-display: 'Bebas Neue', Impact, sans-serif;
+  --f-mono: 'JetBrains Mono Variable', 'JetBrains Mono', monospace;
   --f-serif: 'Instrument Serif', Georgia, serif;
   --lb: clamp(34px, 6vh, 58px);
   --gut: clamp(20px, 7vw, 120px);

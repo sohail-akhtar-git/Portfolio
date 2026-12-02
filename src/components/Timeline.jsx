@@ -3,7 +3,7 @@ export default function Timeline({ experience }) {
     <section className="animate-in">
       <div className="section-header">
         <span className="section-num">05</span>
-        <h2 className="section-title">Career</h2>
+        <h2 className="section-title"><span>Career</span></h2>
       </div>
 
       <div className="exp-list">

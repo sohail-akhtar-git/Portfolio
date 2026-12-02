@@ -3,7 +3,7 @@ export default function Skills({ skills }) {
     <section className="animate-in">
       <div className="section-header">
         <span className="section-num">04</span>
-        <h2 className="section-title">Skills</h2>
+        <h2 className="section-title"><span>Skills</span></h2>
       </div>
 
       <div className="skills-grid">

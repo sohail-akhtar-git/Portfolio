@@ -8,7 +8,7 @@ const style = {
   background: "#000",
   display: "grid",
   placeItems: "center",
-  fontFamily: "'JetBrains Mono', monospace",
+  fontFamily: "'JetBrains Mono Variable', 'JetBrains Mono', monospace",
   fontSize: 11,
   letterSpacing: "0.3em",
   color: "rgba(242,240,235,0.6)",

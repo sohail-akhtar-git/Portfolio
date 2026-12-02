@@ -24,7 +24,7 @@ export default function HelpScreen({ onClose }) {
         <button className="paywall-close" onClick={onClose}>✕</button>
 
         <div className="help-header">
-          <span className="help-eyebrow">// how this works</span>
+          <span className="help-eyebrow">How this works</span>
           <h2 className="help-title">Navigation &<br />Hidden Features</h2>
         </div>
 

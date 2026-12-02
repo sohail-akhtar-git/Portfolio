@@ -31,13 +31,13 @@ function ProjectDetail({ project, onBack }) {
       <div className="proj-detail-body">
         {/* Why */}
         <div className="proj-detail-block">
-          <h3 className="proj-detail-block-title">// why I built this</h3>
+          <h3 className="proj-detail-block-title">Why I built this</h3>
           <p className="proj-detail-text">{d.why}</p>
         </div>
 
         {/* What I built */}
         <div className="proj-detail-block">
-          <h3 className="proj-detail-block-title">// what I built</h3>
+          <h3 className="proj-detail-block-title">What I built</h3>
           <ul className="proj-detail-list">
             {d.built.map((item, i) => (
               <li key={i} className="proj-detail-list-item">
@@ -49,7 +49,7 @@ function ProjectDetail({ project, onBack }) {
 
         {/* What I improved */}
         <div className="proj-detail-block">
-          <h3 className="proj-detail-block-title">// what I fixed & improved</h3>
+          <h3 className="proj-detail-block-title">What I fixed &amp; improved</h3>
           <ul className="proj-detail-list">
             {d.improved.map((item, i) => (
               <li key={i} className="proj-detail-list-item">
@@ -61,7 +61,7 @@ function ProjectDetail({ project, onBack }) {
 
         {/* What I learned */}
         <div className="proj-detail-block">
-          <h3 className="proj-detail-block-title">// what I learned</h3>
+          <h3 className="proj-detail-block-title">What I learned</h3>
           <ul className="proj-detail-list">
             {d.learned.map((item, i) => (
               <li key={i} className="proj-detail-list-item">
@@ -116,7 +116,7 @@ export default function Projects({ projects }) {
           <>
             <div className="section-header">
               <span className="section-num">03</span>
-              <h2 className="section-title">Projects</h2>
+              <h2 className="section-title"><span>Projects</span></h2>
             </div>
 
             <div className="project-list">
@@ -128,6 +128,7 @@ export default function Projects({ projects }) {
                   onClick={() => openProject(p)}
                   data-hover
                 >
+                  <span className="proj-num">{String(i + 1).padStart(2, "0")}</span>
                   <div className="proj-main">
                     <div className="proj-title-row">
                       <span className="proj-title">{p.title}</span>

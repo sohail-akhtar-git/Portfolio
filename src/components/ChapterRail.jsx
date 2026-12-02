@@ -17,8 +17,10 @@ export default function ChapterRail({ current, total, onNavigate, onSecretClick,
           className={`chapter-item${current === id ? " active" : ""}`}
           onClick={() => onNavigate(id)}
           aria-label={`Go to ${label}`}
+          aria-current={current === id ? "true" : undefined}
         >
-          {label}
+          <span className="chapter-num">{String(id + 1).padStart(2, "0")}</span>
+          <span className="chapter-label">{label}</span>
         </button>
       ))}
 

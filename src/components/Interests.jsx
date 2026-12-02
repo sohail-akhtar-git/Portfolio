@@ -3,7 +3,7 @@ export default function Interests({ interests }) {
     <section className="animate-in">
       <div className="section-header">
         <span className="section-num">06</span>
-        <h2 className="section-title">Beyond Code</h2>
+        <h2 className="section-title"><span>Beyond Code</span></h2>
       </div>
 
       <div className="interests-wrap">

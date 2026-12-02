@@ -153,8 +153,8 @@ function NavHint() {
   return (
     <div className={`nav-hint-overlay${fading ? " nav-hint-overlay--out" : ""}`} onClick={dismiss}>
       <div className="nav-hint-card">
-        <p className="nav-hint-eyebrow">// first time here</p>
-        <p className="nav-hint-main">use <kbd>↑ ↓</kbd> arrow keys<br />or the side rail to navigate</p>
+        <p className="nav-hint-eyebrow">First time here</p>
+        <p className="nav-hint-main">use <kbd>↑ ↓</kbd> arrow keys<br />or the chapter links to navigate</p>
         <p className="nav-hint-sub">press any key or click to continue</p>
       </div>
     </div>
@@ -215,7 +215,7 @@ function SocialTicker() {
         {doubled.map((item, i) => (
           <span key={i} className="ticker-entry">
             <TickerItem item={item} />
-            <span className="ticker-dot">◆</span>
+            <span className="ticker-dot">/</span>
           </span>
         ))}
       </div>
@@ -252,7 +252,7 @@ export function DevAdvicePopup({ advice, onClose }) {
 
   return (
     <div className="advice-popup">
-      <p className="advice-label">// dev advice</p>
+      <p className="advice-label">Dev advice</p>
       <p className="advice-text">"{text}"</p>
       <button className="advice-close" onClick={onClose}>got it</button>
     </div>

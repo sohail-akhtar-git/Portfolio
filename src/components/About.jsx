@@ -5,7 +5,7 @@ export default function About({ about, meta }) {
     <section className="animate-in">
       <div className="section-header">
         <span className="section-num">02</span>
-        <h2 className="section-title">About</h2>
+        <h2 className="section-title"><span>About</span></h2>
       </div>
 
       <div className="about-layout">

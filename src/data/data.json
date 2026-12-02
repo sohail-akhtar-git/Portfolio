@@ -488,7 +488,7 @@
   ],
   "cinematic": {
     "launch": {
-      "buttonLabel": "START THE BRIEFING",
+      "buttonLabel": "Start the briefing",
       "buttonHint": "Enter the developer dossier",
       "loadingLines": ["LOADING DOSSIER…", "CALIBRATING OPTICS…", "VERIFYING PROFILE…", "SCENE LOCKED"]
     },
