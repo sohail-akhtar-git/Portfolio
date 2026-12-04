@@ -442,13 +442,16 @@ a { color: inherit; text-decoration: none; }
 .page-card code, .panel code { font-family: var(--f-mono); font-size: 0.88em; padding: 1px 5px; border-radius: 5px; background: rgba(245, 236, 220, 0.08); }
 .pc-text a, .pc-note a, .panel p a { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ── Currently working on: top right, open when the garden loads ── */
+/* ── Currently working on: top centre over the window, open when the garden loads.
+   When a card is open on the left it slides right just enough to clear it. ── */
 @keyframes focusIn { from { opacity: 0; transform: translateY(-10px) scale(0.98); } }
 .focus-card, .focus-pill {
   position: fixed;
-  top: 80px;
-  right: clamp(16px, 3vw, 36px);
+  top: 72px;
+  left: 50%;
+  translate: -50% 0; /* separate from transform, so the entrance animation can't undo it */
   z-index: 15;
+  transition: left 0.45s var(--ease-out);
   background: rgba(24, 17, 13, 0.7);
   border: 1px solid var(--glass-line);
   -webkit-backdrop-filter: blur(14px);
@@ -457,6 +460,9 @@ a { color: inherit; text-decoration: none; }
   animation: focusIn 0.5s var(--ease-out);
 }
 .focus-card { width: min(340px, calc(100vw - 32px)); padding: 20px 22px 18px; border-radius: 22px; }
+/* Left cards reach ~660px (nav + 440px card + stack offset); keep the centre past them */
+.garden--page .focus-card, .garden--intro .focus-card { left: max(50%, 840px); }
+.garden--page .focus-pill, .garden--intro .focus-pill { left: max(50%, 780px); }
 .focus-pill {
   display: inline-flex;
   align-items: center;
@@ -681,6 +687,12 @@ a { color: inherit; text-decoration: none; }
 .track--on .track-play { color: var(--amber); }
 
 /* ── Small screens ── */
+/* Too narrow to sit beside a left card: give way while one is open */
+@media (min-width: 861px) and (max-width: 1060px) {
+  .garden--page .focus-card, .garden--page .focus-pill,
+  .garden--intro .focus-card, .garden--intro .focus-pill { display: none; }
+}
+
 @media (max-width: 860px) {
   .side-nav {
     top: 64px;
@@ -697,7 +709,7 @@ a { color: inherit; text-decoration: none; }
   .side-nav a::before { display: none; }
   .anchored { top: 118px; left: 16px; right: 16px; transition: none; }
   .focus-card, .focus-pill { top: 118px; }
-  .focus-card { left: 16px; right: 16px; width: auto; }
+  .focus-card { left: 16px; right: 16px; width: auto; translate: none; }
   .garden--page .focus-card, .garden--page .focus-pill,
   .garden--intro .focus-card, .garden--intro .focus-pill { display: none; }
   .anchored::before { display: none; }
