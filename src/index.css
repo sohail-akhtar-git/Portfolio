@@ -367,21 +367,23 @@ body {
   font-family: var(--f-mono);
   font-size: 13px;
 }
-.corner-btn--cine {
+.corner-btn--garden {
   margin: 0 6px;
   padding: 0 18px 0 14px;
   border: 1px solid var(--line-2);
   color: var(--fg);
 }
-.corner-btn--cine:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-.corner-btn--cine::before {
+.corner-btn--garden:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+/* A small leaf, swaying */
+.corner-btn--garden::before {
   content: '';
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: cineRec 1.6s ease-in-out infinite;
+  width: 8px; height: 8px;
+  border-radius: 0 50% 0 50%;
+  background: var(--ok);
+  transform-origin: bottom left;
+  animation: leafSway 3s ease-in-out infinite;
 }
-@keyframes cineRec { 50% { opacity: 0.25; } }
+@keyframes leafSway { 50% { transform: rotate(-18deg); } }
 
 .chaos-wrap {
   display: flex;
@@ -1605,7 +1607,7 @@ body.chaos::after {
     background: var(--bg);
   }
   .corner-controls::-webkit-scrollbar { display: none; }
-  .corner-btn--cine { order: -1; margin-left: 0; }
+  .corner-btn--garden { order: -1; margin-left: 0; }
 
   .chapter-rail {
     top: auto;

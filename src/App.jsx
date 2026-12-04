@@ -1,7 +1,6 @@
-import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 
 import data from "./data/data.json";
-import CinematicLoader from "./cinematic/CinematicLoader";
 import Cursor from "./components/Cursor";
 import TitleCard from "./components/TitleCard";
 import ChapterRail from "./components/ChapterRail";
@@ -29,9 +28,6 @@ const SECTION_COMPONENTS = [
 
 const TOTAL = SECTION_COMPONENTS.length;
 
-// Cinematic mode is code-split: its code (and GSAP/Lenis) only downloads when launched.
-const loadCinematic = () => import("./cinematic/CinematicMode");
-const CinematicMode = lazy(loadCinematic);
 
 const GENUINE_MESSAGES = [
   { line1: "save the dollar.", line2: "buy yourself a coffee instead.", line3: "let's talk." },
@@ -59,7 +55,6 @@ export default function App() {
   const [showKonami, setShowKonami] = useState(false);
   const [showHelp, setShowHelp] = useState(false);
   const [showIntroVideo, setShowIntroVideo] = useState(false);
-  const [showCinematic, setShowCinematic] = useState(false);
   const [cachedVideoSrc, setCachedVideoSrc] = useState(null);
   const [toast, setToast] = useState(null);
   const [showStillHere, setShowStillHere] = useState(false);
@@ -169,7 +164,7 @@ export default function App() {
         setShowHelp(false); setShowPaywall(false); setShowKonami(false); setShowIntroVideo(false);
         return;
       }
-      if (showHelp || showPaywall || showKonami || showIntroVideo || showCinematic) return;
+      if (showHelp || showPaywall || showKonami || showIntroVideo) return;
       if (e.key === "ArrowDown" || e.key === "ArrowRight") navigateTo(Math.min(current + 1, TOTAL - 1));
       else if (e.key === "ArrowUp" || e.key === "ArrowLeft") navigateTo(Math.max(current - 1, 0));
       else if (e.key === "h" || e.key === "H") { navigateTo(6); setToast({ message: "good instinct." }); }
@@ -179,7 +174,7 @@ export default function App() {
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [showTitle, current, navigateTo, showHelp, showPaywall, showKonami, showIntroVideo, showCinematic]);
+  }, [showTitle, current, navigateTo, showHelp, showPaywall, showKonami, showIntroVideo]);
 
   // Chaos mode
   useEffect(() => {
@@ -243,17 +238,10 @@ export default function App() {
           <div className="corner-controls">
             <button className="corner-btn corner-btn--help" onClick={() => setShowHelp(true)} aria-label="Help and shortcuts" data-hover>?</button>
             <button className="corner-btn corner-btn--intro" onClick={() => setShowIntroVideo(true)} data-hover>▶ Intro</button>
-            {data.cinematic && (
-              <button
-                className="corner-btn corner-btn--cine"
-                onClick={() => setShowCinematic(true)}
-                onMouseEnter={loadCinematic}
-                title={data.cinematic.launch.buttonHint}
-                data-hover
-              >
-                {data.cinematic.launch.buttonLabel}
-              </button>
-            )}
+            {/* Separate page: its scene and sound never load with the portfolio */}
+            <a className="corner-btn corner-btn--garden" href="garden/" title="The personal side: what I'm learning, building and listening to" data-hover>
+              The garden
+            </a>
             <button className="corner-btn" onClick={() => setShowPaywall(true)} data-hover>🔒 Top Secret</button>
             <div className="chaos-wrap">
               <span className="chaos-label">Do Not<br />Turn On</span>
@@ -302,11 +290,6 @@ export default function App() {
               }}
               src={cachedVideoSrc || data.meta?.introVideo || data.introVideo || "/intro.mp4"}
             />
-          )}
-          {showCinematic && (
-            <Suspense fallback={<CinematicLoader lines={data.cinematic.launch.loadingLines} />}>
-              <CinematicMode data={data} onClose={() => setShowCinematic(false)} />
-            </Suspense>
           )}
 
         </>
