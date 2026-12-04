@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "garden.schema.json",
+  "title": "Garden data",
+  "description": "Everything the garden page renders. Validate against this before publishing. The site also re-checks it at runtime and drops anything invalid.",
+  "type": "object",
+  "required": ["version", "profile", "room", "pages"],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1, "description": "Bump only when the shape changes incompatibly." },
+    "updated": { "type": "string", "maxLength": 40, "description": "Shown as 'last updated'. ISO date recommended, e.g. 2026-12-04." },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 60 },
+        "role": { "type": "string", "maxLength": 80 },
+        "from": { "type": "string", "maxLength": 80 },
+        "livesIn": { "type": "string", "maxLength": 80 },
+        "fuel": { "type": "string", "maxLength": 80 }
+      }
+    },
+    "room": {
+      "type": "object",
+      "description": "The objects in the painted room.",
+      "properties": {
+        "learning": { "type": "array", "maxItems": 12, "items": { "$ref": "#/$defs/item" }, "description": "Book stack. The first 4 titles are written on the spines; keep them under ~18 characters." },
+        "building": { "type": "array", "maxItems": 12, "items": { "$ref": "#/$defs/item" }, "description": "Opened from the laptop." },
+        "poster": {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string", "maxLength": 240, "description": "Written on the poster. Under ~100 characters fits best." },
+            "by": { "type": "string", "maxLength": 60 }
+          }
+        },
+        "playlist": {
+          "type": "object",
+          "properties": {
+            "playlistId": { "type": "string", "pattern": "^$|^[\\w-]{10,64}$", "description": "The part after 'list=' in a YouTube playlist link. Used only when tracks is empty." },
+            "tracks": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "object",
+                "required": ["youtubeId"],
+                "properties": {
+                  "title": { "type": "string", "maxLength": 120 },
+                  "artist": { "type": "string", "maxLength": 120 },
+                  "youtubeId": { "type": "string", "pattern": "^[\\w-]{11}$", "description": "The part after 'v=' in a YouTube / YouTube Music link." }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "maxItems": 30,
+      "description": "Each page gets the URL /garden/#/<slug>. Pages with a 'nav' label appear in the top navigation, in this order.",
+      "items": {
+        "type": "object",
+        "required": ["slug", "sections"],
+        "properties": {
+          "slug": { "type": "string", "pattern": "^[a-z0-9-]+$", "maxLength": 40 },
+          "nav": { "type": "string", "maxLength": 30 },
+          "title": { "type": "string", "maxLength": 120 },
+          "kicker": { "type": "string", "maxLength": 160, "description": "Small line above the title." },
+          "sections": { "type": "array", "maxItems": 30, "items": { "$ref": "#/$defs/section" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "url": {
+      "type": "string",
+      "maxLength": 2000,
+      "pattern": "^(https://|mailto:|/|\\./|\\.\\./)",
+      "description": "https, mailto (links only), or a path on this site. Anything else is dropped."
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "text": { "type": "string", "maxLength": 2000 },
+        "date": { "type": "string", "maxLength": 60, "description": "Free text: '2024', 'Mar 2025', 'Now'." },
+        "badge": { "type": "string", "maxLength": 40 },
+        "stage": { "enum": ["seedling", "growing", "rooted"] },
+        "tags": { "type": "array", "maxItems": 20, "items": { "type": "string", "maxLength": 40 } },
+        "link": { "$ref": "#/$defs/url" },
+        "linkLabel": { "type": "string", "maxLength": 60 },
+        "image": { "$ref": "#/$defs/url", "description": "https or site path only. Strip GPS/EXIF before uploading." },
+        "alt": { "type": "string", "maxLength": 300 },
+        "items": { "type": "array", "maxItems": 50, "items": { "type": "string", "maxLength": 80 }, "description": "Used by 'groups' sections." }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "enum": ["text", "list", "cards", "groups", "trail", "pairs", "gallery"],
+          "description": "text: paragraphs (blank line = new paragraph). list: rows. cards: grid of cards. groups: titled clusters of short items. trail: timeline of places/events. pairs: label → value (e.g. /uses). gallery: polaroid photos."
+        },
+        "title": { "type": "string", "maxLength": 120 },
+        "text": { "type": "string", "maxLength": 6000, "description": "For type 'text'." },
+        "style": { "enum": ["", "hand"], "description": "'hand' renders a text section in handwriting." },
+        "link": { "$ref": "#/$defs/url" },
+        "numbered": { "type": "boolean", "description": "For type 'list'." },
+        "items": { "type": "array", "maxItems": 200, "items": { "$ref": "#/$defs/item" } }
+      }
+    }
+  }
+}
