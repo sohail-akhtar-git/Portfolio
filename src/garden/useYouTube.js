@@ -52,10 +52,16 @@ export function useYouTube({ tracks, playlistId }) {
           width: 356,
           height: 200,
           videoId: usePlaylist ? undefined : tracks[i].youtubeId,
+          // A view, not a remote: no YouTube controls, keyboard or fullscreen.
+          // Play, pause, next and previous come from the garden's own player.
           playerVars: {
             autoplay: 1,
             playsinline: 1,
             rel: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            iv_load_policy: 3,
             ...(usePlaylist ? { listType: "playlist", list: playlistId } : {}),
           },
           events: {
