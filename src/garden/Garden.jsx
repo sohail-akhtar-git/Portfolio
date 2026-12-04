@@ -196,7 +196,7 @@ function FocusCard({ focus, open, onToggle, now }) {
           )}
           {launch && (
             <div className="fc-stat">
-              <span className="fc-stat-label">{launch.past ? "Launched" : "Launch"}</span>
+              <span className="fc-stat-label">{launch.past ? "Launched" : "Expected launch"}</span>
               <span className="fc-stat-date">{launch.label}</span>
               {launch.note && !launch.past && <span className="fc-stat-note">{launch.note}</span>}
             </div>

@@ -12,6 +12,8 @@
   "focus": {
     "title": "NoorTube",
     "text": "",
+    "progress": 25,
+    "launch": "2027-02-20",
     "tasks": [
       {
         "title": "Recommendation system"
