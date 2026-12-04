@@ -258,9 +258,9 @@ export default function Garden() {
   const reduced = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
 
   const [soundOn, setSoundOn] = useState(false);
-  // Nothing opens on load except the focus card; the intro card opens from "The room"
+  // Nothing opens on load: the focus card starts as its pill, the intro card opens from "The room"
   const [showIntro, setShowIntro] = useState(false);
-  const [focusOpen, setFocusOpen] = useState(true);
+  const [focusOpen, setFocusOpen] = useState(false);
   const [mode, setMode] = useState(initialMode);
   const [panel, setPanel] = useState(null);
   const [catAwake, setCatAwake] = useState(false);
