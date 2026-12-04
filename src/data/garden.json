@@ -1,0 +1,57 @@
+{
+  "fuel": "Chai & code",
+  "travels": [
+    {
+      "place": "Bangalore",
+      "when": "Now",
+      "note": "Where I live and ship Android apps."
+    },
+    {
+      "place": "Raxaul, Bihar",
+      "when": "Home",
+      "note": "A border town. Nepal is a morning walk away, no passport needed."
+    }
+  ],
+  "learning": [
+    {
+      "title": "System Design",
+      "stage": "growing",
+      "note": "Thinking past a single app: queues, caches, trade-offs."
+    },
+    {
+      "title": "AI Agents",
+      "stage": "growing",
+      "note": "Learning by building Friday, my own assistant."
+    },
+    {
+      "title": "PostgreSQL",
+      "stage": "seedling",
+      "note": ""
+    },
+    {
+      "title": "Spring Boot",
+      "stage": "seedling",
+      "note": "Phase 1 was a /health endpoint. It has been phase 1 for a while."
+    }
+  ],
+  "building": [
+    {
+      "title": "Friday — personal AI assistant",
+      "note": "Local assistant on the OpenClaw runtime. Gemini 2.5 Flash as the daily driver, Claude Sonnet for the hard stuff. Zero upfront cost.",
+      "tags": [
+        "AI",
+        "Python",
+        "Gemini"
+      ],
+      "link": null
+    }
+  ],
+  "poster": {
+    "text": "If it works, scales reasonably, and doesn't traumatize the next developer, it's acceptable.",
+    "by": "me, most days"
+  },
+  "playlist": {
+    "playlistId": "",
+    "tracks": []
+  }
+}

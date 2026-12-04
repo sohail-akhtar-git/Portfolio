@@ -1,50 +1,27 @@
-// Everything the garden shows lives here. Edit freely; nothing else needs to change.
-// "Built" and "The real me" read from the portfolio's data.json, so they stay in sync.
+// The garden's content. Garden-only things (books, laptop, poster, radio, travels)
+// live in src/data/garden.json; anything shared with the portfolio (name, places,
+// projects, interests, build log) is read from src/data/data.json so it stays in sync.
+// Both are bundled into the garden page only; the portfolio never loads garden.json.
+//
+// garden.json fields:
+//   fuel       one line on the home card
+//   travels    [{ place, when, note }], newest first
+//   learning   [{ title, stage, note }], one per book spine (first 4 show on the desk);
+//              stage: "seedling" (just started) | "growing" | "rooted" (comfortable)
+//   building   [{ title, note, tags, link }], shown from the laptop
+//   poster     { text, by }
+//   playlist   { playlistId, tracks: [{ title, artist, youtubeId }] }
+//              youtubeId is the part after "v=" in a YouTube / YT Music link;
+//              or set playlistId (the part after "list=") and leave tracks empty.
 import data from "../data/data.json";
+import garden from "../data/garden.json";
 
-// The card on the home screen.
 export const intro = {
   name: data.meta.name.split(" ")[0],
   role: data.meta.title,
   from: data.about.origin,
   livesIn: data.meta.location,
-  fuel: "Chai & code",
+  fuel: garden.fuel,
 };
 
-// Places: newest first. Add { place, when, note } for every trip worth remembering.
-export const travels = [
-  { place: "Bangalore", when: "Now", note: "Where I live and ship Android apps." },
-  { place: "Raxaul, Bihar", when: "Home", note: "A border town. Nepal is a morning walk away, no passport needed." },
-];
-
-// Books on the desk. stage: "seedling" (just started) | "growing" | "rooted" (comfortable).
-export const learning = [
-  { title: "System Design", stage: "growing", note: "Thinking past a single app: queues, caches, trade-offs." },
-  { title: "AI Agents", stage: "growing", note: "Learning by building Friday, my own assistant." },
-  { title: "PostgreSQL", stage: "seedling", note: "" },
-  { title: "Spring Boot", stage: "seedling", note: "Phase 1 was a /health endpoint. It has been phase 1 for a while." },
-];
-
-// The laptop: what I'm building right now.
-export const building = [
-  {
-    title: "Friday — personal AI assistant",
-    note: "Local assistant on the OpenClaw runtime. Gemini 2.5 Flash as the daily driver, Claude Sonnet for the hard stuff. Zero upfront cost.",
-    tags: ["AI", "Python", "Gemini"],
-    link: null,
-  },
-];
-
-// The poster on the wall.
-export const poster = {
-  text: "If it works, scales reasonably, and doesn't traumatize the next developer, it's acceptable.",
-  by: "me, most days",
-};
-
-// The radio. Add songs as { title, artist, youtubeId } — the id is the part after
-// "v=" in a YouTube / YouTube Music link. Or set playlistId to a whole YouTube playlist
-// (the part after "list=") and leave tracks empty.
-export const playlist = {
-  playlistId: "",
-  tracks: [],
-};
+export const { travels, learning, building, poster, playlist } = garden;
