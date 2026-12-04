@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Inline } from "./inline";
 import { STAGE_LABEL } from "./schema";
 
 // A page lives in a small card (same spot as the home intro card) and never scrolls:
 // the card lists short entries; anything with more to say opens in the same card,
-// with a back arrow. Long lists are split into pages of PER rows.
-const PER = 6;
+// with a back arrow. Long lists are split into pages: up to MAX_PER rows, fewer
+// when the rows are tall or the screen is short (Rows measures and adjusts).
+const MAX_PER = 5;
 const SHORT = 90; // text up to this long is shown in full on its row
 
 const isExternal = (href) => /^(https?:|mailto:)/.test(href);
@@ -24,6 +25,18 @@ function hasMore(it, type) {
   if (type === "groups") return it.items.length > 0 || it.text.length > SHORT;
   if (it.title && it.text) return type !== "pairs" || it.text.length > SHORT;
   return it.text.length > SHORT || it.tags.length > 0 || !!it.image || (!!it.link && !!it.title);
+}
+
+// A taste of what's inside, shown under a row's title
+function previewOf(it, type) {
+  if (type === "groups") return it.items.join(" · ") || it.text;
+  if (type === "pairs") return "";
+  return it.title ? it.text : "";
+}
+
+function sectionPreview(s) {
+  if (s.type === "text") return s.text.split(/\n{2,}/)[0];
+  return s.items.map((it) => it.title || it.text).join(" · ");
 }
 
 function meta(it, type) {
@@ -56,19 +69,39 @@ function Pager({ page, pages, onPage }) {
 }
 
 function Rows({ rows, onOpen }) {
-  const [p, setP] = useState(0);
-  const pages = Math.ceil(rows.length / PER);
-  const shown = rows.slice(p * PER, p * PER + PER);
+  const listRef = useRef(null);
+  const [page, setP] = useState(0);
+  // Start at the real row count, so every reduction changes the list and re-measures
+  const [per, setPer] = useState(() => Math.max(1, Math.min(MAX_PER, rows.length)));
+  const pages = Math.ceil(rows.length / per);
+  const p = Math.min(page, pages - 1);
+  const shown = rows.slice(p * per, p * per + per);
+
+  // If the card would overflow, show one row fewer per page (and add a page)
+  useEffect(() => {
+    const list = listRef.current;
+    const card = list?.closest(".page-card");
+    if (!card) return;
+    const ro = new ResizeObserver(() => {
+      if (card.scrollHeight > card.clientHeight + 1) setPer((n) => Math.max(2, n - 1));
+    });
+    ro.observe(card);
+    ro.observe(list);
+    return () => ro.disconnect();
+  }, []);
   return (
     <>
-      <ul className="pc-rows" key={p}>
+      <ul className="pc-rows" key={p} ref={listRef}>
         {shown.map((r, i) => {
           if (r.kind === "section") {
             const count = r.s.type === "text" ? "" : `${r.s.items.length}`;
             return (
               <li key={i}>
                 <button className="pc-row pc-row--open" onClick={() => onOpen(r)}>
-                  <span className="pc-row-main"><strong>{r.s.title}</strong></span>
+                  <span className="pc-row-main">
+                    <strong>{r.s.title}</strong>
+                    <span className="pc-preview pc-clamp"><Inline text={sectionPreview(r.s)} /></span>
+                  </span>
                   {count && <span className="pc-count">{count}</span>}
                   <span className="pc-chev" aria-hidden>›</span>
                 </button>
@@ -78,6 +111,7 @@ function Rows({ rows, onOpen }) {
           const { it, s, n } = r;
           const more = hasMore(it, s.type);
           const m = meta(it, s.type);
+          const preview = previewOf(it, s.type);
           const body = (
             <>
               {s.numbered && <span className="pc-num">{String(n + 1).padStart(2, "0")}</span>}
@@ -91,7 +125,8 @@ function Rows({ rows, onOpen }) {
                 ) : it.title ? (
                   <>
                     <strong>{it.title}</strong>
-                    {m && <em>{m}</em>}
+                    {preview && <span className="pc-preview pc-clamp"><Inline text={preview} /></span>}
+                    {m && s.type !== "groups" && <em>{m}</em>}
                   </>
                 ) : (
                   <span className={more ? "pc-clamp" : ""}><Inline text={it.text} /></span>
