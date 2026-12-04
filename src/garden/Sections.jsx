@@ -156,48 +156,68 @@ function Note({ s, onOpen }) {
 }
 
 export default function PageCard({ page, stageBadge }) {
-  // A stack of views: the page itself, then whatever was opened inside it
+  // Views opened inside the page, deepest last. Each one is its own card, stacked
+  // over the one before it; earlier cards peek out behind and take you back.
   const [stack, setStack] = useState([]);
-  const view = stack[stack.length - 1];
   const open = (v) => setStack((st) => [...st, v]);
-  const back = () => setStack((st) => st.slice(0, -1));
+  const backTo = (depth) => setStack((st) => st.slice(0, depth));
 
-  let title = page.title;
-  let content;
-  if (!view) {
-    const { notes, rows } = entriesOf(page);
-    content = (
-      <>
-        {stageBadge}
-        {notes.filter((n) => n.style !== "hand").map((n, i) => <Note key={`n${i}`} s={n} onOpen={open} />)}
-        <Rows rows={rows} onOpen={open} />
-        {notes.filter((n) => n.style === "hand").map((n, i) => <Note key={`h${i}`} s={n} onOpen={open} />)}
-      </>
-    );
-  } else if (view.kind === "section") {
-    title = view.s.title;
-    content = view.s.type === "text" ? (
-      <TextDetail s={view.s} />
-    ) : (
-      <Rows rows={view.s.items.map((it, n) => ({ kind: "item", it, s: view.s, n }))} onOpen={open} />
-    );
-  } else if (view.kind === "text") {
-    content = <TextDetail s={view.s} />;
-  } else {
-    title = view.it.title || view.s.title || page.title;
-    content = <ItemDetail it={view.it} type={view.s.type} />;
-  }
+  const render = (view) => {
+    if (!view) {
+      const { notes, rows } = entriesOf(page);
+      return {
+        title: page.title,
+        kicker: page.kicker,
+        content: (
+          <>
+            {stageBadge}
+            {notes.filter((n) => n.style !== "hand").map((n, i) => <Note key={`n${i}`} s={n} onOpen={open} />)}
+            <Rows rows={rows} onOpen={open} />
+            {notes.filter((n) => n.style === "hand").map((n, i) => <Note key={`h${i}`} s={n} onOpen={open} />)}
+          </>
+        ),
+      };
+    }
+    if (view.kind === "section") {
+      return {
+        title: view.s.title,
+        content: view.s.type === "text" ? (
+          <TextDetail s={view.s} />
+        ) : (
+          <Rows rows={view.s.items.map((it, n) => ({ kind: "item", it, s: view.s, n }))} onOpen={open} />
+        ),
+      };
+    }
+    if (view.kind === "text") return { title: page.title, content: <TextDetail s={view.s} /> };
+    return { title: view.it.title || view.s.title || page.title, content: <ItemDetail it={view.it} type={view.s.type} /> };
+  };
+
+  const layers = [null, ...stack].map(render);
+  const topIndex = layers.length - 1;
 
   return (
-    <section className="page-card" aria-label={page.title}>
-      <header className="pc-head">
-        {view && <button className="pc-back" onClick={back} aria-label="Back">←</button>}
-        <div className="pc-head-text">
-          {!view && page.kicker && <p className="pc-kicker">{page.kicker}</p>}
-          <h2 className={`pc-title${view ? " pc-title--sub" : ""}`}>{title}</h2>
-        </div>
-      </header>
-      <div className="pc-body" key={stack.length}>{content}</div>
-    </section>
+    <div className="pc-stack" style={{ "--depth": topIndex }}>
+      {layers.map((layer, i) => {
+        const isTop = i === topIndex;
+        return (
+          <section
+            key={`${i}-${layer.title}`}
+            className={`page-card pc-layer${isTop ? " pc-layer--top" : " pc-layer--under"}`}
+            style={{ "--i": i }}
+            aria-label={layer.title}
+          >
+            <header className="pc-head" inert={!isTop || undefined}>
+              {isTop && i > 0 && <button className="pc-back" onClick={() => backTo(i - 1)} aria-label="Back">←</button>}
+              <div className="pc-head-text">
+                {i === 0 && layer.kicker && <p className="pc-kicker">{layer.kicker}</p>}
+                <h2 className={`pc-title${i > 0 ? " pc-title--sub" : ""}`}>{layer.title}</h2>
+              </div>
+            </header>
+            <div className="pc-body" inert={!isTop || undefined}>{layer.content}</div>
+            {!isTop && <button className="pc-peek" onClick={() => backTo(i)} aria-label={`Back to ${layer.title}`} />}
+          </section>
+        );
+      })}
+    </div>
   );
 }

@@ -218,27 +218,49 @@ a { color: inherit; text-decoration: none; }
 .hud-sound.on .eq i:nth-child(2) { animation-delay: -0.3s; }
 .hud-sound.on .eq i:nth-child(3) { animation-delay: -0.6s; }
 
-/* Navigation between garden pages */
-.hud-nav {
+/* Navigation between garden pages: a vertical bar on the left */
+.side-nav {
+  position: fixed;
+  left: clamp(16px, 3vw, 36px);
+  top: 80px;
+  z-index: 20;
   display: flex;
+  flex-direction: column;
   gap: 2px;
-  padding: 4px;
-  border-radius: 999px;
+  padding: 6px;
+  border-radius: 18px;
   background: var(--glass);
   border: 1px solid var(--glass-line);
   -webkit-backdrop-filter: blur(10px);
           backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.8s ease 0.4s;
 }
-.hud-nav a {
-  padding: 8px 16px;
-  border-radius: 999px;
+.garden--in .side-nav { opacity: 1; }
+.side-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 12px;
+  border-radius: 12px;
   font-size: 14px;
   color: var(--ink-2);
   white-space: nowrap;
   transition: background 0.25s, color 0.25s;
 }
-.hud-nav a:hover { color: var(--ink); background: rgba(245, 236, 220, 0.08); }
-.hud-nav a.on { color: #1a130f; background: var(--ink); font-weight: 600; }
+.side-nav a::before {
+  content: '';
+  width: 6px; height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.3;
+  transition: opacity 0.25s, transform 0.3s var(--ease-back), background 0.25s;
+}
+.side-nav a:hover { color: var(--ink); background: rgba(245, 236, 220, 0.08); }
+.side-nav a:hover::before { opacity: 0.8; }
+.side-nav a.on { color: #1a130f; background: var(--ink); font-weight: 600; }
+.side-nav a.on::before { opacity: 1; background: #c2730f; transform: scale(1.25); }
 .hud-right { display: flex; align-items: center; gap: 8px; }
 
 /* Day / night switch */
@@ -268,14 +290,33 @@ a { color: inherit; text-decoration: none; }
 .mode-knob--night { transform: translateX(24px); background: #dfe6ff; color: #2c3561; }
 .scene image { transition: opacity 0.6s ease; }
 
-/* ── Intro card ── */
-@keyframes cardIn { from { opacity: 0; transform: translateY(14px); } }
-.intro-card {
+/* ── Cards pinned beside the selected nav item ── */
+.anchored {
   position: fixed;
-  left: clamp(16px, 3vw, 36px);
-  top: 86px;
+  left: 220px;
+  top: 80px;
   z-index: 15;
-  width: min(360px, calc(100vw - 32px));
+  transition: top 0.4s var(--ease-out);
+}
+/* Pointer at the selected item */
+.anchored::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: -6px;
+  top: calc(var(--pointer, 28px) - 6px);
+  width: 12px; height: 12px;
+  background: rgba(30, 22, 17, 0.96);
+  border-left: 1px solid var(--glass-line);
+  border-bottom: 1px solid var(--glass-line);
+  transform: rotate(45deg);
+  transition: top 0.4s var(--ease-out);
+}
+
+/* ── Intro card ── */
+@keyframes cardIn { from { opacity: 0; transform: translateX(-10px); } }
+.intro-card {
+  width: min(350px, calc(100vw - 32px));
   padding: 22px 24px 18px;
   border-radius: 20px;
   background: rgba(24, 17, 13, 0.62);
@@ -285,7 +326,7 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
   opacity: 0;
 }
-.garden--in .intro-card { opacity: 1; animation: cardIn 0.9s var(--ease-out) 0.5s both; }
+.garden--in .intro-card { opacity: 1; animation: cardIn 0.8s var(--ease-out) 0.5s both; }
 .ic-greet { font-size: 13px; color: var(--ink-3); }
 .ic-name { margin-top: 2px; font-family: var(--f-hand); font-size: 46px; font-weight: 700; line-height: 1; }
 .ic-role { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
@@ -296,14 +337,15 @@ a { color: inherit; text-decoration: none; }
 .ic-facts em { display: block; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
 .ic-hint { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--glass-line); font-family: var(--f-hand); font-size: 20px; color: var(--amber); }
 
-/* ── Pages: a small card in the intro card's spot; the room stays in view ── */
+/* ── Pages: stacked cards. Each view opened inside a page is a new card laid
+   over the last, offset a little, so the earlier ones peek out behind it. ── */
+.pc-stack { display: grid; }
 .page-card {
-  position: fixed;
-  left: clamp(16px, 3vw, 36px);
-  top: 86px;
-  z-index: 15;
-  width: min(360px, calc(100vw - 32px));
-  max-height: calc(100dvh - 86px - 104px);
+  grid-area: 1 / 1;
+  position: relative;
+  margin: calc(var(--i) * 20px) 0 0 calc(var(--i) * 22px);
+  width: min(350px, calc(100vw - 32px - var(--depth) * 22px));
+  max-height: calc(100dvh - 80px - 104px - var(--i) * 20px);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -314,8 +356,15 @@ a { color: inherit; text-decoration: none; }
   -webkit-backdrop-filter: blur(14px);
           backdrop-filter: blur(14px);
   box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
-  animation: cardIn 0.5s var(--ease-out);
+  animation: cardIn 0.45s var(--ease-out);
+  transition: filter 0.3s ease, transform 0.3s var(--ease-out);
 }
+@keyframes layerIn { from { opacity: 0; transform: translate(26px, 10px) rotate(1deg); } }
+.pc-layer--top:not(:first-child) { animation: layerIn 0.45s var(--ease-out); box-shadow: -10px 18px 40px -16px rgba(0, 0, 0, 0.9); }
+.pc-layer--under { filter: brightness(0.62) saturate(0.8); }
+.pc-layer--under:hover { filter: brightness(0.8); transform: translate(-3px, -3px); }
+.pc-peek { position: absolute; inset: 0; z-index: 3; border-radius: inherit; cursor: pointer; }
+.pc-peek:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
 .pc-head { display: flex; align-items: flex-start; gap: 10px; }
 .pc-head-text { min-width: 0; }
 .pc-back {
@@ -575,14 +624,26 @@ a { color: inherit; text-decoration: none; }
 
 /* ── Small screens ── */
 @media (max-width: 860px) {
-  .hud-top { flex-wrap: wrap; row-gap: 10px; }
-  .hud-nav { order: 3; width: 100%; justify-content: space-between; overflow-x: auto; scrollbar-width: none; }
-  .hud-nav::-webkit-scrollbar { display: none; }
-  .hud-nav a { padding: 7px 12px; font-size: 13px; }
-  .intro-card { top: 118px; padding: 16px 18px 14px; }
+  .side-nav {
+    top: 64px;
+    left: 12px; right: 12px;
+    flex-direction: row;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-radius: 999px;
+    padding: 4px;
+  }
+  .side-nav::-webkit-scrollbar { display: none; }
+  .side-nav a { padding: 7px 12px; font-size: 13px; border-radius: 999px; }
+  .side-nav a::before { display: none; }
+  .anchored { top: 118px; left: 16px; right: 16px; transition: none; }
+  .anchored::before { display: none; }
+  .intro-card, .page-card { width: auto; }
+  .page-card { margin: calc(var(--i) * 12px) 0 0 calc(var(--i) * 10px); max-height: calc(100dvh - 118px - 96px - var(--i) * 12px); }
+  .intro-card { padding: 16px 18px 14px; }
   .ic-name { font-size: 36px; }
   .ic-facts li:nth-child(n+3), .ic-hint { display: none; }
-  .page-card { top: 118px; max-height: calc(100dvh - 118px - 96px); }
 }
 
 @media (max-width: 640px) {

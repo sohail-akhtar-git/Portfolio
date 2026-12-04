@@ -3,6 +3,7 @@ import Scene from "./Scene";
 import { createAmbience } from "./ambience";
 import { useYouTube } from "./useYouTube";
 import PageCard from "./Sections";
+import Anchored from "./Anchored";
 import { STAGE_LABEL } from "./schema";
 import { Inline } from "./inline";
 import { useGardenData } from "./useGardenData";
@@ -183,6 +184,7 @@ export default function Garden() {
   const [use24h, setUse24h] = useState(false);
 
   const ambience = useRef(null);
+  const navRef = useRef(null);
   const wrapRef = useRef(null);
   const { hostRef, ...player } = useYouTube(playlist);
   const musicOn = player.status === "playing";
@@ -250,14 +252,6 @@ export default function Garden() {
       {/* Top bar */}
       <header className="hud-top">
         <a className="hud-back" href="../">← Portfolio</a>
-        <nav className="hud-nav" aria-label="Garden">
-          <a href="#/" onClick={() => setPanel(null)} className={!onPage ? "on" : ""} aria-current={!onPage ? "page" : undefined}>The room</a>
-          {navPages.map((p) => (
-            <a key={p.slug} href={`#/${p.slug}`} onClick={() => setPanel(null)} className={route === p.slug ? "on" : ""} aria-current={route === p.slug ? "page" : undefined}>
-              {p.nav}
-            </a>
-          ))}
-        </nav>
         <div className="hud-right">
           {nightRoom && (
             <button className="hud-mode" onClick={() => setMode((m) => (m === "day" ? "night" : "day"))} aria-label={mode === "day" ? "Switch to night" : "Switch to day"}>
@@ -271,9 +265,26 @@ export default function Garden() {
         </div>
       </header>
 
-      {!onPage && !panel && <IntroCard now={now} data={data} />}
+      <nav className="side-nav" aria-label="Garden" ref={navRef}>
+        <a href="#/" onClick={() => setPanel(null)} className={!onPage ? "on" : ""} aria-current={!onPage ? "page" : undefined}>The room</a>
+        {navPages.map((p) => (
+          <a key={p.slug} href={`#/${p.slug}`} onClick={() => setPanel(null)} className={route === p.slug ? "on" : ""} aria-current={route === p.slug ? "page" : undefined}>
+            {p.nav}
+          </a>
+        ))}
+      </nav>
 
-      {page && <Page key={page.slug} page={page} />}
+      {!onPage && !panel && entered && (
+        <Anchored navRef={navRef} anchorKey="room" className="anchored--intro">
+          <IntroCard now={now} data={data} />
+        </Anchored>
+      )}
+
+      {page && (
+        <Anchored navRef={navRef} anchorKey={page.slug}>
+          <Page key={page.slug} page={page} />
+        </Anchored>
+      )}
 
       {/* Mini player */}
       <div className="mini-player">
