@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Scene from "./Scene";
 import { createAmbience } from "./ambience";
 import { useYouTube } from "./useYouTube";
-import Sections from "./Sections";
+import PageCard from "./Sections";
 import { STAGE_LABEL } from "./schema";
 import { Inline } from "./inline";
 import { useGardenData } from "./useGardenData";
@@ -156,21 +156,13 @@ function Page({ page }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-  return (
-    <div className="page-wrap">
-      <article className="page">
-        {page.kicker && <p className="page-kicker">{page.kicker}</p>}
-        <h2 className="page-title">{page.title}</h2>
-        {(page.stage || page.updated) && (
-          <p className="page-meta">
-            {page.stage && <span className={`stage stage--${page.stage}`}>{STAGE_LABEL[page.stage]}</span>}
-            {page.updated && <span>Last tended {formatDate(page.updated)}</span>}
-          </p>
-        )}
-        <Sections sections={page.sections} />
-      </article>
-    </div>
+  const badge = (page.stage || page.updated) && (
+    <p className="page-meta">
+      {page.stage && <span className={`stage stage--${page.stage}`}>{STAGE_LABEL[page.stage]}</span>}
+      {page.updated && <span>Tended {formatDate(page.updated)}</span>}
+    </p>
   );
+  return <PageCard page={page} stageBadge={badge} />;
 }
 
 export default function Garden() {

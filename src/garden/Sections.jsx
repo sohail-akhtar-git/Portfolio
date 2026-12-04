@@ -1,154 +1,203 @@
-// One renderer per section type. Pages are just a list of these, defined in the data.
+import { useState } from "react";
 import { Inline } from "./inline";
 import { STAGE_LABEL } from "./schema";
 
+// A page lives in a small card (same spot as the home intro card) and never scrolls:
+// the card lists short entries; anything with more to say opens in the same card,
+// with a back arrow. Long lists are split into pages of PER rows.
+const PER = 6;
+const SHORT = 90; // text up to this long is shown in full on its row
+
 const isExternal = (href) => /^(https?:|mailto:)/.test(href);
 
-function Link({ href, children, className = "note-link" }) {
+function Link({ href, children }) {
   if (!href) return null;
   return (
-    <a className={className} href={href} {...(isExternal(href) ? { target: "_blank", rel: "noreferrer" } : {})}>
+    <a className="pc-link" href={href} {...(isExternal(href) ? { target: "_blank", rel: "noreferrer" } : {})}>
       {children}
     </a>
   );
 }
 
-function Tags({ tags }) {
-  if (!tags.length) return null;
-  return <div className="note-tags">{tags.map((t) => <span key={t}>{t}</span>)}</div>;
+// Does this item have more to show than fits on its row?
+function hasMore(it, type) {
+  if (type === "groups") return it.items.length > 0 || it.text.length > SHORT;
+  if (it.title && it.text) return type !== "pairs" || it.text.length > SHORT;
+  return it.text.length > SHORT || it.tags.length > 0 || !!it.image || (!!it.link && !!it.title);
 }
 
-function Text({ s }) {
+function meta(it, type) {
+  if (type === "groups") return it.items.length ? `${it.items.length} things` : "";
+  return [it.date, it.stage && STAGE_LABEL[it.stage], it.badge && `★ ${it.badge}`].filter(Boolean).join(" · ");
+}
+
+// Turn a page into its top-level entries: titled sections become one row each;
+// an untitled section's items become rows directly; untitled text becomes a note.
+function entriesOf(page) {
+  const notes = [];
+  const rows = [];
+  for (const s of page.sections) {
+    if (s.type === "text" && !s.title) notes.push(s);
+    else if (s.title) rows.push({ kind: "section", s });
+    else s.items.forEach((it, i) => rows.push({ kind: "item", it, s, n: i }));
+  }
+  return { notes, rows };
+}
+
+function Pager({ page, pages, onPage }) {
+  if (pages < 2) return null;
   return (
-    <div className={`sec-text${s.style === "hand" ? " sec-text--hand" : ""}`}>
-      {s.text.split(/\n{2,}/).map((para, i) => <p key={i}><Inline text={para} /></p>)}
+    <div className="pc-pager">
+      <button onClick={() => onPage(page - 1)} disabled={page === 0} aria-label="Previous">‹</button>
+      <span>{page + 1} / {pages}</span>
+      <button onClick={() => onPage(page + 1)} disabled={page === pages - 1} aria-label="Next">›</button>
+    </div>
+  );
+}
+
+function Rows({ rows, onOpen }) {
+  const [p, setP] = useState(0);
+  const pages = Math.ceil(rows.length / PER);
+  const shown = rows.slice(p * PER, p * PER + PER);
+  return (
+    <>
+      <ul className="pc-rows" key={p}>
+        {shown.map((r, i) => {
+          if (r.kind === "section") {
+            const count = r.s.type === "text" ? "" : `${r.s.items.length}`;
+            return (
+              <li key={i}>
+                <button className="pc-row pc-row--open" onClick={() => onOpen(r)}>
+                  <span className="pc-row-main"><strong>{r.s.title}</strong></span>
+                  {count && <span className="pc-count">{count}</span>}
+                  <span className="pc-chev" aria-hidden>›</span>
+                </button>
+              </li>
+            );
+          }
+          const { it, s, n } = r;
+          const more = hasMore(it, s.type);
+          const m = meta(it, s.type);
+          const body = (
+            <>
+              {s.numbered && <span className="pc-num">{String(n + 1).padStart(2, "0")}</span>}
+              {it.image && s.type === "gallery" && <img className="pc-thumb" src={it.image} alt="" />}
+              <span className="pc-row-main">
+                {s.type === "pairs" ? (
+                  <>
+                    <em>{it.title}</em>
+                    <span className="pc-clamp"><Inline text={it.text} /></span>
+                  </>
+                ) : it.title ? (
+                  <>
+                    <strong>{it.title}</strong>
+                    {m && <em>{m}</em>}
+                  </>
+                ) : (
+                  <span className={more ? "pc-clamp" : ""}><Inline text={it.text} /></span>
+                )}
+              </span>
+              {more && <span className="pc-chev" aria-hidden>›</span>}
+            </>
+          );
+          return (
+            <li key={i}>
+              {more ? (
+                <button className="pc-row pc-row--open" onClick={() => onOpen(r)}>{body}</button>
+              ) : (
+                <div className="pc-row">{body}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <Pager page={p} pages={pages} onPage={setP} />
+    </>
+  );
+}
+
+function ItemDetail({ it, type }) {
+  const m = meta(it, type);
+  return (
+    <div className="pc-detail">
+      {it.image && <img className="pc-img" src={it.image} alt={it.alt || it.title} />}
+      {m && <p className="pc-meta">{m}</p>}
+      {it.text && <p className="pc-text"><Inline text={it.text} /></p>}
+      {type === "groups" && it.items.length > 0 && (
+        <ul className="pc-bullets">{it.items.map((x) => <li key={x}>{x}</li>)}</ul>
+      )}
+      {it.tags.length > 0 && <div className="note-tags">{it.tags.map((t) => <span key={t}>{t}</span>)}</div>}
+      <Link href={it.link}>{it.linkLabel || "Open ↗"}</Link>
+    </div>
+  );
+}
+
+function TextDetail({ s }) {
+  return (
+    <div className="pc-detail">
+      {s.text.split(/\n{2,}/).map((para, i) => <p key={i} className="pc-text"><Inline text={para} /></p>)}
       <Link href={s.link}>Read more →</Link>
     </div>
   );
 }
 
-function List({ s }) {
-  const Tag = s.numbered ? "ol" : "ul";
+function Note({ s, onOpen }) {
+  const long = s.text.length > 160;
   return (
-    <Tag className="me-log">
-      {s.items.map((it, i) => (
-        <li key={i}>
-          {s.numbered && <span>{String(i + 1).padStart(2, "0")}</span>}
-          <div className="li-body">
-            {it.title && <strong>{it.title}</strong>}
-            {it.text && <p><Inline text={it.text} /></p>}
-            {(it.date || it.stage) && (
-              <p className="li-meta">
-                {it.date}{it.date && it.stage ? " · " : ""}{it.stage && STAGE_LABEL[it.stage]}
-              </p>
-            )}
-            <Tags tags={it.tags} />
-            <Link href={it.link}>{it.linkLabel || "Link ↗"}</Link>
-          </div>
-        </li>
-      ))}
-    </Tag>
-  );
-}
-
-function Cards({ s }) {
-  return (
-    <div className="built-grid">
-      {s.items.map((it, i) => (
-        <article key={i} className="built-card">
-          {it.image && <img className="card-img" src={it.image} alt={it.alt} loading="lazy" />}
-          {(it.date || it.badge || it.stage) && (
-            <div className="built-top">
-              <span className="built-year">{it.date || (it.stage && STAGE_LABEL[it.stage])}</span>
-              {it.badge && <span className="built-star">★ {it.badge}</span>}
-            </div>
-          )}
-          {it.title && <h3>{it.title}</h3>}
-          {it.text && <p><Inline text={it.text} /></p>}
-          <Tags tags={it.tags} />
-          <Link href={it.link}>{it.linkLabel || "See it ↗"}</Link>
-        </article>
-      ))}
+    <div className={`pc-note${s.style === "hand" ? " pc-note--hand" : ""}`}>
+      <p className={long ? "pc-clamp3" : ""}><Inline text={s.text.split(/\n{2,}/)[0]} /></p>
+      {long ? (
+        <button className="pc-link" onClick={() => onOpen({ kind: "text", s })}>Read more →</button>
+      ) : (
+        <Link href={s.link}>Have a look →</Link>
+      )}
     </div>
   );
 }
 
-function Groups({ s }) {
-  return (
-    <div className="me-interests">
-      {s.items.map((g, i) => (
-        <section key={i} className="me-group">
-          {g.title && <h3>{g.title}</h3>}
-          {g.items.length ? (
-            <ul>{g.items.map((it) => <li key={it}>{it}</li>)}</ul>
-          ) : (
-            <p><Inline text={g.text} /></p>
-          )}
-        </section>
-      ))}
-    </div>
-  );
-}
+export default function PageCard({ page, stageBadge }) {
+  // A stack of views: the page itself, then whatever was opened inside it
+  const [stack, setStack] = useState([]);
+  const view = stack[stack.length - 1];
+  const open = (v) => setStack((st) => [...st, v]);
+  const back = () => setStack((st) => st.slice(0, -1));
 
-function Trail({ s }) {
-  return (
-    <ol className="trail">
-      {s.items.map((t, i) => (
-        <li key={i} className="trail-stop">
-          <span className="trail-pin" aria-hidden />
-          <div>
-            {t.date && <p className="trail-when">{t.date}</p>}
-            {t.title && <h3>{t.title}</h3>}
-            {t.text && <p className="trail-note"><Inline text={t.text} /></p>}
-            {t.image && <img className="trail-img" src={t.image} alt={t.alt} loading="lazy" />}
-            <Link href={t.link}>{t.linkLabel || "More ↗"}</Link>
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-// Label → value rows, e.g. /uses: "Editor" → "Android Studio"
-function Pairs({ s }) {
-  return (
-    <dl className="pairs">
-      {s.items.map((p, i) => (
-        <div key={i} className="pair">
-          <dt>{p.title}</dt>
-          <dd>
-            <Inline text={p.text} />
-            {p.link && <> <Link href={p.link}>↗</Link></>}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-function Gallery({ s }) {
-  return (
-    <div className="gallery">
-      {s.items.filter((p) => p.image).map((p, i) => (
-        <figure key={i} className="polaroid" style={{ "--tilt": `${((i * 37) % 7) - 3}deg` }}>
-          <img src={p.image} alt={p.alt || p.title} loading="lazy" />
-          {(p.title || p.text) && <figcaption>{p.title || p.text}</figcaption>}
-        </figure>
-      ))}
-    </div>
-  );
-}
-
-const RENDERERS = { text: Text, list: List, cards: Cards, groups: Groups, trail: Trail, pairs: Pairs, gallery: Gallery };
-
-export default function Sections({ sections }) {
-  return sections.map((s, i) => {
-    const Render = RENDERERS[s.type];
-    return (
-      <section key={i} className={`sec sec--${s.type}`}>
-        {s.title && <h3 className="page-sub">{s.title}</h3>}
-        <Render s={s} />
-      </section>
+  let title = page.title;
+  let content;
+  if (!view) {
+    const { notes, rows } = entriesOf(page);
+    content = (
+      <>
+        {stageBadge}
+        {notes.filter((n) => n.style !== "hand").map((n, i) => <Note key={`n${i}`} s={n} onOpen={open} />)}
+        <Rows rows={rows} onOpen={open} />
+        {notes.filter((n) => n.style === "hand").map((n, i) => <Note key={`h${i}`} s={n} onOpen={open} />)}
+      </>
     );
-  });
+  } else if (view.kind === "section") {
+    title = view.s.title;
+    content = view.s.type === "text" ? (
+      <TextDetail s={view.s} />
+    ) : (
+      <Rows rows={view.s.items.map((it, n) => ({ kind: "item", it, s: view.s, n }))} onOpen={open} />
+    );
+  } else if (view.kind === "text") {
+    content = <TextDetail s={view.s} />;
+  } else {
+    title = view.it.title || view.s.title || page.title;
+    content = <ItemDetail it={view.it} type={view.s.type} />;
+  }
+
+  return (
+    <section className="page-card" aria-label={page.title}>
+      <header className="pc-head">
+        {view && <button className="pc-back" onClick={back} aria-label="Back">←</button>}
+        <div className="pc-head-text">
+          {!view && page.kicker && <p className="pc-kicker">{page.kicker}</p>}
+          <h2 className={`pc-title${view ? " pc-title--sub" : ""}`}>{title}</h2>
+        </div>
+      </header>
+      <div className="pc-body" key={stack.length}>{content}</div>
+    </section>
+  );
 }
