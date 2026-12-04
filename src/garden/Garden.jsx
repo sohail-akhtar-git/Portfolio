@@ -2,19 +2,30 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Scene from "./Scene";
 import { createAmbience } from "./ambience";
 import { useYouTube } from "./useYouTube";
-import { learning, building, poster, playlist } from "./content";
+import { intro, travels, learning, building, poster, playlist } from "./content";
+import data from "../data/data.json";
+import dayRoom from "./assets/room.webp";
+
+// The night painting is optional: drop room-night.(webp|png|jpg) into ./assets and
+// the day/night toggle appears. Until then the garden stays in its day painting.
+const nightFiles = import.meta.glob("./assets/room-night.{webp,png,jpg}", { eager: true, query: "?url", import: "default" });
+const nightRoom = Object.values(nightFiles)[0] ?? null;
 
 const STAGES = { seedling: "🌱 Seedling", growing: "🌿 Growing", rooted: "🌳 Rooted" };
 
-// ?phase=night (or dawn / day / dusk) previews another time of day.
-function phaseFor(date) {
-  const forced = new URLSearchParams(window.location.search).get("phase");
-  if (["dawn", "day", "dusk", "night"].includes(forced)) return forced;
-  const h = date.getHours();
-  if (h >= 5 && h < 7) return "dawn";
-  if (h >= 7 && h < 17) return "day";
-  if (h >= 17 && h < 19) return "dusk";
-  return "night";
+const PAGES = [
+  { id: "", label: "The room" },
+  { id: "built", label: "Built" },
+  { id: "me", label: "The real me" },
+  { id: "travels", label: "Travels" },
+];
+
+function initialMode() {
+  if (!nightRoom) return "day";
+  const forced = new URLSearchParams(window.location.search).get("mode");
+  if (forced === "day" || forced === "night") return forced;
+  const h = new Date().getHours();
+  return h >= 19 || h < 6 ? "night" : "day";
 }
 
 function greetingFor(date) {
@@ -35,6 +46,19 @@ function useNow() {
   return now;
 }
 
+// #/built, #/me, #/travels: shareable, and the back button works
+function useRoute() {
+  const read = () => window.location.hash.replace(/^#\/?/, "");
+  const [route, setRoute] = useState(read);
+  useEffect(() => {
+    const onHash = () => setRoute(read());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  return route;
+}
+
+/* ── Desk panels ── */
 function Panel({ kind, onClose, player }) {
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -101,29 +125,138 @@ function Panel({ kind, onClose, player }) {
   );
 }
 
+/* ── Home card: who I am, at a glance ── */
+function IntroCard({ now }) {
+  const songs = playlist.tracks.length;
+  return (
+    <section className="intro-card" aria-label="About me">
+      <p className="ic-greet">{greetingFor(now)} 👋</p>
+      <h1 className="ic-name">Hi, I'm {intro.name}.</h1>
+      <p className="ic-role">{intro.role} from <strong>{intro.from}</strong>, living in <strong>{intro.livesIn}</strong>.</p>
+      <ul className="ic-facts">
+        {building[0] && (
+          <li><span className="ic-icon" aria-hidden>🛠</span><span><em>Building</em>{building[0].title}</span></li>
+        )}
+        <li><span className="ic-icon" aria-hidden>📚</span><span><em>Learning</em>{learning.map((l) => l.title).join(" · ")}</span></li>
+        <li><span className="ic-icon" aria-hidden>🎧</span><span><em>On repeat</em>{songs ? `${songs} songs on the radio` : "The river, for now"}</span></li>
+        <li><span className="ic-icon" aria-hidden>☕</span><span><em>Fuel</em>{intro.fuel}</span></li>
+      </ul>
+      <p className="ic-hint">Things on the desk are clickable.</p>
+    </section>
+  );
+}
+
+/* ── Pages ── */
+function PageShell({ title, kicker, children }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && (window.location.hash = "");
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  return (
+    <div className="page-wrap">
+      <article className="page">
+        <p className="page-kicker">{kicker}</p>
+        <h2 className="page-title">{title}</h2>
+        {children}
+      </article>
+    </div>
+  );
+}
+
+function BuiltPage() {
+  return (
+    <PageShell title="Things I've built" kicker="Shipped, stalled heroically, or still breathing">
+      <div className="built-grid">
+        {data.projects.map((p) => (
+          <article key={p.id} className="built-card">
+            <div className="built-top">
+              <span className="built-year">{p.year}</span>
+              {p.featured && <span className="built-star">★ Favourite</span>}
+            </div>
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+            <div className="note-tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+            {p.link && <a className="note-link" href={p.link} target="_blank" rel="noreferrer">See it ↗</a>}
+          </article>
+        ))}
+      </div>
+      <a className="page-out" href="../">The professional write-ups are on the portfolio →</a>
+    </PageShell>
+  );
+}
+
+function MePage() {
+  return (
+    <PageShell title="The real me" kicker="Off the clock">
+      <div className="me-interests">
+        {data.interests.map((g) => (
+          <section key={g.category} className="me-group">
+            <h3>{g.category}</h3>
+            <p>{g.items.map((it, i) => <span key={it}>{it}{i < g.items.length - 1 ? ", " : ""}</span>)}</p>
+          </section>
+        ))}
+      </div>
+
+      <h3 className="page-sub">The unfiltered build log</h3>
+      <ol className="me-log">
+        {data.buildLog.map((line, i) => (
+          <li key={i}><span>{String(i + 1).padStart(2, "0")}</span>{line}</li>
+        ))}
+      </ol>
+
+      <h3 className="page-sub">Things I won't build</h3>
+      <ul className="me-wont">
+        {data.refusesToBuild.map((line, i) => <li key={i}>{line}</li>)}
+      </ul>
+    </PageShell>
+  );
+}
+
+function TravelsPage() {
+  return (
+    <PageShell title="Where I've been" kicker="Pins on the map">
+      <ol className="trail">
+        {travels.map((t) => (
+          <li key={t.place} className="trail-stop">
+            <span className="trail-pin" aria-hidden />
+            <div>
+              <p className="trail-when">{t.when}</p>
+              <h3>{t.place}</h3>
+              {t.note && <p className="trail-note">{t.note}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="page-soon">More pins coming as the trips get written down.</p>
+    </PageShell>
+  );
+}
+
 export default function Garden() {
   const now = useNow();
-  const phase = phaseFor(now);
+  const route = useRoute();
   const reduced = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
 
   const [entered, setEntered] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
+  const [mode, setMode] = useState(initialMode);
   const [panel, setPanel] = useState(null);
   const [catAwake, setCatAwake] = useState(false);
   const [use24h, setUse24h] = useState(false);
-  const [showHint, setShowHint] = useState(false);
 
   const ambience = useRef(null);
   const wrapRef = useRef(null);
   const { hostRef, ...player } = useYouTube(playlist);
   const musicOn = player.status === "playing";
+  const onPage = PAGES.some((p) => p.id && p.id === route);
 
   useEffect(() => {
     ambience.current = createAmbience();
     return () => ambience.current?.dispose();
   }, []);
 
-  useEffect(() => ambience.current?.setNight(phase === "night"), [phase]);
+  useEffect(() => ambience.current?.setNight(mode === "night"), [mode]);
   useEffect(() => ambience.current?.setDucked(musicOn), [musicOn]);
 
   // On narrow screens the room is wider than the viewport: start centred on the desk.
@@ -134,8 +267,6 @@ export default function Garden() {
 
   const enter = async (withSound) => {
     setEntered(true);
-    setShowHint(true);
-    setTimeout(() => setShowHint(false), 6000);
     if (withSound) {
       await ambience.current.start();
       setSoundOn(true);
@@ -161,10 +292,11 @@ export default function Garden() {
   const trackArtist = playlist.tracks[player.index]?.artist ?? "";
 
   return (
-    <div className={`garden garden--${phase}${entered ? " garden--in" : ""}`}>
+    <div className={`garden garden--${mode}${entered ? " garden--in" : ""}${onPage ? " garden--page" : ""}`}>
       <div className="scene-wrap" ref={wrapRef}>
         <Scene
-          phase={phase}
+          mode={mode}
+          image={mode === "night" && nightRoom ? nightRoom : dayRoom}
           now={now}
           use24h={use24h}
           learning={learning}
@@ -181,17 +313,31 @@ export default function Garden() {
       {/* Top bar */}
       <header className="hud-top">
         <a className="hud-back" href="../">← Portfolio</a>
-        <div className="hud-title">
-          <span className="hud-name">The garden</span>
-          <span className="hud-greet">{greetingFor(now)}</span>
+        <nav className="hud-nav" aria-label="Garden">
+          {PAGES.map((p) => (
+            <a key={p.id || "room"} href={`#/${p.id}`} onClick={() => setPanel(null)} className={route === p.id || (!onPage && !p.id) ? "on" : ""} aria-current={route === p.id ? "page" : undefined}>
+              {p.label}
+            </a>
+          ))}
+        </nav>
+        <div className="hud-right">
+          {nightRoom && (
+            <button className="hud-mode" onClick={() => setMode((m) => (m === "day" ? "night" : "day"))} aria-label={mode === "day" ? "Switch to night" : "Switch to day"}>
+              <span className={`mode-knob mode-knob--${mode}`} aria-hidden>{mode === "day" ? "☀" : "☾"}</span>
+            </button>
+          )}
+          <button className={`hud-sound${soundOn ? " on" : ""}`} onClick={toggleSound} aria-pressed={soundOn}>
+            <span className="eq" aria-hidden><i /><i /><i /></span>
+            <span className="hud-sound-label">{soundOn ? "Nature on" : "Nature off"}</span>
+          </button>
         </div>
-        <button className={`hud-sound${soundOn ? " on" : ""}`} onClick={toggleSound} aria-pressed={soundOn}>
-          <span className="eq" aria-hidden><i /><i /><i /></span>
-          {soundOn ? "Nature on" : "Nature off"}
-        </button>
       </header>
 
-      {showHint && !panel && <p className="hud-hint">Psst, the things on the desk are clickable.</p>}
+      {!onPage && !panel && <IntroCard now={now} />}
+
+      {route === "built" && <BuiltPage />}
+      {route === "me" && <MePage />}
+      {route === "travels" && <TravelsPage />}
 
       {/* Mini player */}
       <div className="mini-player">
@@ -215,7 +361,7 @@ export default function Garden() {
         <button className="np-close" onClick={player.stop} aria-label="Stop and close">✕</button>
       </div>
 
-      {panel && <Panel kind={panel} onClose={() => setPanel(null)} player={player} />}
+      {panel && !onPage && <Panel kind={panel} onClose={() => setPanel(null)} player={player} />}
 
       {!entered && (
         <div className="gate">
@@ -223,7 +369,7 @@ export default function Garden() {
             <p className="gate-eyebrow">Sohail Akhtar · off the clock</p>
             <h1>The garden</h1>
             <p className="gate-copy">
-              The personal side. What I'm learning, what I'm building after hours, and what's on repeat.
+              The personal side. What I'm learning, what I'm building after hours, where I've been, and what's on repeat.
             </p>
             <div className="gate-actions">
               <button className="gate-btn gate-btn--main" onClick={() => enter(true)}>Come in, with sound</button>

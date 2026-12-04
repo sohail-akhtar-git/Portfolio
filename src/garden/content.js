@@ -1,4 +1,21 @@
 // Everything the garden shows lives here. Edit freely; nothing else needs to change.
+// "Built" and "The real me" read from the portfolio's data.json, so they stay in sync.
+import data from "../data/data.json";
+
+// The card on the home screen.
+export const intro = {
+  name: data.meta.name.split(" ")[0],
+  role: data.meta.title,
+  from: data.about.origin,
+  livesIn: data.meta.location,
+  fuel: "Chai & code",
+};
+
+// Places: newest first. Add { place, when, note } for every trip worth remembering.
+export const travels = [
+  { place: "Bangalore", when: "Now", note: "Where I live and ship Android apps." },
+  { place: "Raxaul, Bihar", when: "Home", note: "A border town. Nepal is a morning walk away, no passport needed." },
+];
 
 // Books on the desk. stage: "seedling" (just started) | "growing" | "rooted" (comfortable).
 export const learning = [

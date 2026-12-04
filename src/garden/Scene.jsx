@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import room from "./assets/room.webp";
 
-// The room is a painting (1376×768). This SVG shares its coordinate space, so the
-// live content and the motion layered on top stay pinned to it at any screen size.
+// The room is a painting (1376×768), with a night version of the same composition.
+// This SVG shares its coordinate space, so the live content and the motion layered
+// on top stay pinned to it at any screen size.
 // Cropping trims the left (vines) first so the poster on the right always shows.
 const W = 1376;
 const H = 768;
@@ -37,24 +37,13 @@ const FIREFLIES = Array.from({ length: 10 }, () => {
   return { x: left ? 420 + rnd() * 220 : 690 + rnd() * 260, y: left ? 380 + rnd() * 120 : 340 + rnd() * 90, d: rnd() * 6 };
 });
 
-const SNIPPETS = [
-  `// garden.kt
+// Typed out once on load, then it stays put with only the caret blinking.
+const CODE = `// garden.kt
 suspend fun brew() = coroutineScope {
     val water = async { boil() }
     val leaves = async { steep(3) }
     Chai(water.await(), leaves.await())
-}`,
-  `@Composable
-fun Today(mood: Mood) {
-    Text("shipping > perfect")
-    if (mood.tired) Chai() else Code()
-}`,
-  `val bugs = flowOf(*backlog)
-    .filter { it.isReal }
-    .onEach { fix(it) }
-    .catch { blame("cache") }
-    .collect()`,
-];
+}`;
 
 // Tiny highlighter: comments, strings, annotations, keywords, numbers.
 function highlight(line) {
@@ -74,25 +63,16 @@ function highlight(line) {
 }
 
 function LaptopCode({ reduced }) {
-  const [snippet, setSnippet] = useState(0);
-  const [chars, setChars] = useState(reduced ? Infinity : 0);
+  const [chars, setChars] = useState(reduced ? CODE.length : 0);
 
   useEffect(() => {
-    if (reduced) return;
-    const text = SNIPPETS[snippet];
-    if (chars < text.length) {
-      // Type in small irregular bursts, like a person
-      const t = setTimeout(() => setChars((c) => c + 1 + Math.floor(Math.random() * 3)), 40 + Math.random() * 90);
-      return () => clearTimeout(t);
-    }
-    const t = setTimeout(() => {
-      setChars(0);
-      setSnippet((s) => (s + 1) % SNIPPETS.length);
-    }, 3200);
+    if (chars >= CODE.length) return;
+    // Small irregular bursts, like a person typing
+    const t = setTimeout(() => setChars((c) => Math.min(CODE.length, c + 1 + Math.floor(Math.random() * 3))), 35 + Math.random() * 80);
     return () => clearTimeout(t);
-  }, [chars, snippet, reduced]);
+  }, [chars]);
 
-  const lines = SNIPPETS[snippet].slice(0, chars).split("\n");
+  const lines = CODE.slice(0, chars).split("\n");
   return (
     <div className="laptop-code" aria-hidden>
       {lines.map((l, i) => (
@@ -129,14 +109,14 @@ function Hotspot({ id, label, onActivate, labelX, labelY, children }) {
   );
 }
 
-export default function Scene({ phase, now, use24h, learning, poster, catAwake, musicOn, reduced, onOpen, onCat, onClock }) {
+export default function Scene({ mode, image, now, use24h, learning, poster, catAwake, musicOn, reduced, onOpen, onCat, onClock }) {
   const hh = now.getHours();
   const hours = use24h ? String(hh).padStart(2, "0") : String(hh % 12 || 12).padStart(2, "0");
   const minutes = String(now.getMinutes()).padStart(2, "0");
-  const isNight = phase === "night";
+  const isNight = mode === "night";
 
   return (
-    <svg className={`scene scene--${phase}`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMid slice" role="img" aria-label="A cozy wooden study at dusk: a boy at his desk looks out of the window at a lake and a pagoda, a cat asleep beside him">
+    <svg className={`scene scene--${mode}`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMaxYMid slice" role="img" aria-label={`A cozy wooden study ${isNight ? "at night" : "at dusk"}: a boy at his desk looks out of the window at a lake and a pagoda, a cat asleep beside him`}>
       <defs>
         <radialGradient id="flame">
           <stop offset="0" stopColor="#ffd08a" stopOpacity="0.75" />
@@ -165,10 +145,10 @@ export default function Scene({ phase, now, use24h, learning, poster, catAwake, 
         <clipPath id="screenClip"><polygon points={SCREEN_CLIP} /></clipPath>
       </defs>
 
-      <image href={room} width={W} height={H} />
+      <image href={image} width={W} height={H} />
 
       {/* ── Motion over the painting ── */}
-      <circle className="sun-glow" cx="750" cy="300" r="80" fill="url(#sunGlow)" />
+      {!isNight && <circle className="sun-glow" cx="750" cy="300" r="80" fill="url(#sunGlow)" />}
 
       <g className="lake" stroke="#f3dcff" strokeWidth="1.4" strokeLinecap="round" fill="none">
         <path d="M688 428 L712 428" style={{ animationDelay: "0s" }} />
@@ -196,7 +176,7 @@ export default function Scene({ phase, now, use24h, learning, poster, catAwake, 
 
       {/* Cat breathes: a slightly stretched copy of its own pixels */}
       <g clipPath="url(#catClip)" className={catAwake ? "cat-awake" : ""}>
-        <image className="cat-breath" href={room} width={W} height={H} />
+        <image className="cat-breath" href={image} width={W} height={H} />
       </g>
 
       {/* Lantern light flickers */}
@@ -212,9 +192,6 @@ export default function Scene({ phase, now, use24h, learning, poster, catAwake, 
         <path d="M852 548 C846 536 858 528 852 514" style={{ animationDelay: "-1.5s" }} />
       </g>
 
-      {/* Evening falls: everything but the lanterns dims at night */}
-      <rect width={W} height={H} className="night-tint" pointerEvents="none" />
-      {isNight && <circle className="flame flame--night" cx="563" cy="508" r="260" fill="url(#flame)" />}
 
       {/* ── Live content on the blank surfaces ── */}
 
