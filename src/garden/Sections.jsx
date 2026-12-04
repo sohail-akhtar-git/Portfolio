@@ -1,6 +1,6 @@
 // One renderer per section type. Pages are just a list of these, defined in the data.
-
-const STAGE_LABEL = { seedling: "🌱 Seedling", growing: "🌿 Growing", rooted: "🌳 Rooted" };
+import { Inline } from "./inline";
+import { STAGE_LABEL } from "./schema";
 
 const isExternal = (href) => /^(https?:|mailto:)/.test(href);
 
@@ -21,7 +21,7 @@ function Tags({ tags }) {
 function Text({ s }) {
   return (
     <div className={`sec-text${s.style === "hand" ? " sec-text--hand" : ""}`}>
-      {s.text.split(/\n{2,}/).map((para, i) => <p key={i}>{para}</p>)}
+      {s.text.split(/\n{2,}/).map((para, i) => <p key={i}><Inline text={para} /></p>)}
       <Link href={s.link}>Read more →</Link>
     </div>
   );
@@ -36,7 +36,7 @@ function List({ s }) {
           {s.numbered && <span>{String(i + 1).padStart(2, "0")}</span>}
           <div className="li-body">
             {it.title && <strong>{it.title}</strong>}
-            {it.text && <p>{it.text}</p>}
+            {it.text && <p><Inline text={it.text} /></p>}
             {(it.date || it.stage) && (
               <p className="li-meta">
                 {it.date}{it.date && it.stage ? " · " : ""}{it.stage && STAGE_LABEL[it.stage]}
@@ -64,7 +64,7 @@ function Cards({ s }) {
             </div>
           )}
           {it.title && <h3>{it.title}</h3>}
-          {it.text && <p>{it.text}</p>}
+          {it.text && <p><Inline text={it.text} /></p>}
           <Tags tags={it.tags} />
           <Link href={it.link}>{it.linkLabel || "See it ↗"}</Link>
         </article>
@@ -79,7 +79,11 @@ function Groups({ s }) {
       {s.items.map((g, i) => (
         <section key={i} className="me-group">
           {g.title && <h3>{g.title}</h3>}
-          <p>{(g.items.length ? g.items : [g.text]).join(", ")}</p>
+          {g.items.length ? (
+            <ul>{g.items.map((it) => <li key={it}>{it}</li>)}</ul>
+          ) : (
+            <p><Inline text={g.text} /></p>
+          )}
         </section>
       ))}
     </div>
@@ -95,7 +99,7 @@ function Trail({ s }) {
           <div>
             {t.date && <p className="trail-when">{t.date}</p>}
             {t.title && <h3>{t.title}</h3>}
-            {t.text && <p className="trail-note">{t.text}</p>}
+            {t.text && <p className="trail-note"><Inline text={t.text} /></p>}
             {t.image && <img className="trail-img" src={t.image} alt={t.alt} loading="lazy" />}
             <Link href={t.link}>{t.linkLabel || "More ↗"}</Link>
           </div>
@@ -113,7 +117,7 @@ function Pairs({ s }) {
         <div key={i} className="pair">
           <dt>{p.title}</dt>
           <dd>
-            {p.text}
+            <Inline text={p.text} />
             {p.link && <> <Link href={p.link}>↗</Link></>}
           </dd>
         </div>

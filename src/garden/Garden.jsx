@@ -3,6 +3,8 @@ import Scene from "./Scene";
 import { createAmbience } from "./ambience";
 import { useYouTube } from "./useYouTube";
 import Sections from "./Sections";
+import { STAGE_LABEL } from "./schema";
+import { Inline } from "./inline";
 import { useGardenData } from "./useGardenData";
 import dayRoom from "./assets/room.webp";
 
@@ -11,7 +13,6 @@ import dayRoom from "./assets/room.webp";
 const nightFiles = import.meta.glob("./assets/room-night.{webp,png,jpg}", { eager: true, query: "?url", import: "default" });
 const nightRoom = Object.values(nightFiles)[0] ?? null;
 
-const STAGE_LABEL = { seedling: "🌱 Seedling", growing: "🌿 Growing", rooted: "🌳 Rooted" };
 
 function initialMode() {
   if (!nightRoom) return "day";
@@ -75,7 +76,7 @@ function Panel({ kind, onClose, player, room }) {
                 <strong>{b.title}</strong>
                 {b.stage && <span className={`stage stage--${b.stage}`}>{STAGE_LABEL[b.stage]}</span>}
               </div>
-              {b.text && <p>{b.text}</p>}
+              {b.text && <p><Inline text={b.text} /></p>}
             </li>
           ))}
         </ul>
@@ -86,7 +87,7 @@ function Panel({ kind, onClose, player, room }) {
           {building.map((p) => (
             <li key={p.title} className="note">
               <strong>{p.title}</strong>
-              {p.text && <p>{p.text}</p>}
+              {p.text && <p><Inline text={p.text} /></p>}
               {p.tags?.length > 0 && <div className="note-tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>}
               {p.link && <a className="note-link" href={p.link} target="_blank" rel="noreferrer">Have a look ↗</a>}
             </li>
@@ -143,6 +144,12 @@ function IntroCard({ now, data }) {
 }
 
 /* ── Pages ── */
+// "2026-12-04" → "4 Dec 2026"; anything else is shown as written
+function formatDate(s) {
+  const d = /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(`${s}T00:00:00`) : null;
+  return d && !isNaN(d) ? d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : s;
+}
+
 function Page({ page }) {
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && (window.location.hash = "");
@@ -154,6 +161,12 @@ function Page({ page }) {
       <article className="page">
         {page.kicker && <p className="page-kicker">{page.kicker}</p>}
         <h2 className="page-title">{page.title}</h2>
+        {(page.stage || page.updated) && (
+          <p className="page-meta">
+            {page.stage && <span className={`stage stage--${page.stage}`}>{STAGE_LABEL[page.stage]}</span>}
+            {page.updated && <span>Last tended {formatDate(page.updated)}</span>}
+          </p>
+        )}
         <Sections sections={page.sections} />
       </article>
     </div>

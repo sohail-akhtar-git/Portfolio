@@ -4,21 +4,21 @@
   "updated": "2026-12-04",
   "profile": {
     "name": "Sohail",
-    "role": "Android Developer",
+    "role": "Software Developer",
     "from": "Raxaul, Bihar",
-    "livesIn": "Bangalore, India",
+    "livesIn": "Bengaluru",
     "fuel": "Chai & code"
   },
   "room": {
     "learning": [
       {
         "title": "System Design",
-        "stage": "growing",
+        "stage": "budding",
         "text": "Thinking past a single app: queues, caches, trade-offs."
       },
       {
         "title": "AI Agents",
-        "stage": "growing",
+        "stage": "budding",
         "text": "Learning by building Friday, my own assistant."
       },
       {
@@ -33,13 +33,28 @@
     ],
     "building": [
       {
-        "title": "Friday — personal AI assistant",
-        "text": "Local assistant on the OpenClaw runtime. Gemini 2.5 Flash as the daily driver, Claude Sonnet for the hard stuff. Zero upfront cost.",
+        "title": "Islamic YouTube Filter App",
+        "text": "Fetches and filters YouTube videos only from curated, allowed Islamic channels, for a focused, distraction-free experience. Channel allowlist, a dedicated **Kids Mode**, multi-language support.",
         "tags": [
-          "AI",
-          "Python",
-          "Gemini"
-        ]
+          "Android",
+          "Kotlin"
+        ],
+        "stage": "budding"
+      },
+      {
+        "title": "This digital garden",
+        "text": "A calm, personal corner for my `/now` updates, playlists, yep & nope lists and a travel scrapbook.",
+        "stage": "seedling"
+      },
+      {
+        "title": "My portfolio",
+        "text": "The professional side: projects and case studies, kept separate from this garden.",
+        "tags": [
+          "React"
+        ],
+        "stage": "seedling",
+        "link": "../",
+        "linkLabel": "Visit it →"
       }
     ],
     "poster": {
@@ -53,6 +68,134 @@
   },
   "pages": [
     {
+      "slug": "now",
+      "nav": "Now",
+      "title": "Now",
+      "kicker": "What life looks like right now",
+      "stage": "budding",
+      "updated": "2026-12-04",
+      "sections": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "title": "Work & learning",
+              "text": "Growing my backend engineering skills alongside mobile and React work at **Juspay**."
+            },
+            {
+              "title": "Building",
+              "text": "Tending my Islamic YouTube filter app, polishing my portfolio, and planting this digital garden."
+            },
+            {
+              "title": "Daily rhythm",
+              "text": "Up at 5:00 AM for Fajr and Quran, calisthenics at the gym, cooking my own breakfast, and keeping evenings grounded with family calls and side-project time."
+            }
+          ]
+        },
+        {
+          "type": "pairs",
+          "title": "A day, roughly",
+          "items": [
+            {
+              "title": "05:00 AM",
+              "text": "Wake up, Fajr prayer & Quran"
+            },
+            {
+              "title": "Morning",
+              "text": "Calisthenics / gym, cook & eat breakfast, study & personal projects"
+            },
+            {
+              "title": "Daytime",
+              "text": "Office work"
+            },
+            {
+              "title": "Evening",
+              "text": "Prayer, family call, personal projects / pending work check, dinner & sleep"
+            },
+            {
+              "title": "Weekends",
+              "text": "House chores, rest, and getting outside"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Working on",
+          "items": [
+            {
+              "text": "Consistent clean and healthy diet"
+            },
+            {
+              "text": "Upgrading my bike and laptop setup"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "nav": "About",
+      "title": "About",
+      "kicker": "The longer hello",
+      "stage": "evergreen",
+      "updated": "2026-12-04",
+      "sections": [
+        {
+          "type": "text",
+          "text": "I'm **Sohail Akhtar**, a software developer originally from **Raxaul, Bihar**, a small town on the India–Nepal border, currently living and working in **Bengaluru**.\n\nI spend most of my engineering time building Android apps (Java, Kotlin, Flutter), and I've recently been diving into backend development alongside React for web and mobile. Right now I'm at **Juspay** (6 months in), after spending ~1.5 years at **Codingmart**.\n\nThis site is my digital garden: a slower, more personal space than a portfolio."
+        },
+        {
+          "type": "list",
+          "title": "What I try to live by",
+          "items": [
+            {
+              "text": "Live and let live"
+            },
+            {
+              "text": "Help others and respect everyone"
+            },
+            {
+              "text": "Never harm or misbehave with anyone"
+            },
+            {
+              "text": "Stay humble"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "Someday",
+          "text": "I want to build sustainable systems that create real financial freedom, so I can step back from the rush, spend unhurried time with family, live close to nature, eat self-grown fruits, vegetables and fresh milk, and ride bikes down quiet mountain and forest roads."
+        },
+        {
+          "type": "pairs",
+          "title": "Say hello",
+          "items": [
+            {
+              "title": "GitHub",
+              "text": "@sohail-akhtar-git",
+              "link": "https://github.com/sohail-akhtar-git"
+            },
+            {
+              "title": "LinkedIn",
+              "text": "Sohail Akhtar",
+              "link": "https://www.linkedin.com/in/sohail--akhtar"
+            },
+            {
+              "title": "Twitter",
+              "text": "@sohail_akht",
+              "link": "https://twitter.com/sohail_akht"
+            },
+            {
+              "title": "Email",
+              "text": "mcgsameeryt786@gmail.com",
+              "link": "mailto:mcgsameeryt786@gmail.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "built",
       "nav": "Built",
       "title": "Things I've built",
@@ -62,6 +205,30 @@
           "type": "cards",
           "title": "Growing",
           "items": [
+            {
+              "title": "Islamic YouTube Filter App",
+              "text": "An app that fetches and filters YouTube videos exclusively from curated, allowed Islamic channels, for a focused, distraction-free experience. Channel allowlist, a dedicated **Kids Mode**, multi-language support.",
+              "tags": [
+                "Android",
+                "Kotlin"
+              ],
+              "stage": "budding"
+            },
+            {
+              "title": "This digital garden",
+              "text": "A calm, personal space for my notes, `/now` updates, playlists, yep & nope lists and a casual travel scrapbook.",
+              "stage": "seedling"
+            },
+            {
+              "title": "My portfolio",
+              "text": "My engineering portfolio with professional projects and case studies, kept separate from this garden.",
+              "tags": [
+                "React"
+              ],
+              "stage": "seedling",
+              "link": "../",
+              "linkLabel": "Visit it →"
+            },
             {
               "title": "Friday — Personal AI Assistant",
               "date": "2025",
@@ -148,12 +315,81 @@
     },
     {
       "slug": "me",
-      "nav": "The real me",
+      "nav": "Real me",
       "title": "The real me",
       "kicker": "Off the clock",
       "sections": [
         {
           "type": "groups",
+          "title": "Yep",
+          "items": [
+            {
+              "title": "Tech",
+              "items": [
+                "Clean, self-explaining code",
+                "Dark mode everywhere",
+                "Beautiful formatting",
+                "Cool terminal setups",
+                "Calm, cozy, nature wallpapers"
+              ]
+            },
+            {
+              "title": "Life & nature",
+              "items": [
+                "Silent, cozy 5 AM mornings",
+                "Calisthenics & exercise",
+                "Good sleep and fresh wake-ups",
+                "Mountains, rivers, and bird chirps",
+                "Riding bikes on open mountain and forest roads",
+                "Home-cooked food",
+                "Low-distraction living"
+              ]
+            },
+            {
+              "title": "Food",
+              "items": [
+                "Biryani",
+                "Mandi",
+                "Black coffee",
+                "Dry fruits",
+                "Pakoda in the rainy season",
+                "Fresh fruit straight off the tree branch",
+                "Sugarcane directly from the fields"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "groups",
+          "title": "Nope",
+          "items": [
+            {
+              "title": "Tech",
+              "items": [
+                "Over-solutioning (over-engineering)",
+                "Light mode",
+                "Unwanted meetings",
+                "Off-role tasks (client handling or work I don't enjoy)"
+              ]
+            },
+            {
+              "title": "Life & people",
+              "items": [
+                "Doomscrolling (actively working to beat this)",
+                "Crowded places",
+                "Small talk with strangers",
+                "Last-minute cancellations",
+                "Wasting time oversleeping",
+                "Overly sweet food",
+                "Unsolicited opinions about my life",
+                "People prying about salary or marriage"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "groups",
+          "title": "Into",
           "items": [
             {
               "title": "Physical",
@@ -280,6 +516,77 @@
       ]
     },
     {
+      "slug": "uses",
+      "nav": "Uses",
+      "title": "Uses",
+      "kicker": "The setup",
+      "sections": [
+        {
+          "type": "pairs",
+          "items": [
+            {
+              "title": "OS",
+              "text": "CachyOS (Linux) · macOS"
+            },
+            {
+              "title": "Editors",
+              "text": "JetBrains IDEs · Neovim"
+            },
+            {
+              "title": "Theme",
+              "text": "Catppuccin (Mocha / Macchiato)"
+            },
+            {
+              "title": "Wallpapers",
+              "text": "Calm, cozy, natural, and relaxing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shelf",
+      "nav": "Shelf",
+      "title": "The shelf",
+      "kicker": "What I listen to and read about",
+      "sections": [
+        {
+          "type": "list",
+          "title": "Playlists",
+          "items": [
+            {
+              "title": "Coding Focus — Nasheeds & Naats",
+              "text": "Deep work & calm focus"
+            },
+            {
+              "title": "Rain, Forest & Water Sounds",
+              "text": "Ambient coding & reading"
+            }
+          ]
+        },
+        {
+          "type": "groups",
+          "items": [
+            {
+              "title": "Podcasts about",
+              "items": [
+                "Space",
+                "Science & Technology",
+                "Human Behavior & Psychology"
+              ]
+            },
+            {
+              "title": "Reading about",
+              "items": [
+                "Personal Finance & Money",
+                "Self-Awareness"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
       "slug": "travels",
       "nav": "Travels",
       "title": "Where I've been",
@@ -289,9 +596,14 @@
           "type": "trail",
           "items": [
             {
-              "title": "Bangalore",
+              "title": "Bengaluru & nearby nature spots",
               "date": "Now",
-              "text": "Where I live and ship Android apps."
+              "text": "Where I live and work. Weekend rides and nearby escapes."
+            },
+            {
+              "title": "Nepal",
+              "date": "With family",
+              "text": "Family trip memories across the border."
             },
             {
               "title": "Raxaul, Bihar",
@@ -302,7 +614,7 @@
         },
         {
           "type": "text",
-          "text": "More pins coming as the trips get written down.",
+          "text": "Photos coming once the scrapbook is sorted.",
           "style": "hand"
         }
       ]

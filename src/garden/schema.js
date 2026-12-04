@@ -4,7 +4,11 @@
 // is ever rendered as HTML.
 
 export const SECTION_TYPES = ["text", "list", "cards", "groups", "trail", "pairs", "gallery"];
-export const STAGES = ["seedling", "growing", "rooted"];
+export const STAGES = ["seedling", "budding", "evergreen"];
+export const STAGE_LABEL = { seedling: "🌱 Seedling", budding: "🌿 Budding", evergreen: "🌳 Evergreen" };
+// Older names still work
+const STAGE_ALIASES = { growing: "budding", rooted: "evergreen" };
+const stage = (v) => (STAGES.includes(v) ? v : STAGE_ALIASES[v] || "");
 
 const str = (v, max = 2000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const arr = (v, max = 200) => (Array.isArray(v) ? v.slice(0, max) : []);
@@ -32,7 +36,7 @@ function item(raw) {
     text: str(r.text),
     date: str(r.date, 60),
     badge: str(r.badge, 40),
-    stage: STAGES.includes(r.stage) ? r.stage : "",
+    stage: stage(r.stage),
     tags: arr(r.tags, 20).map((t) => str(t, 40)).filter(Boolean),
     link: safeUrl(r.link),
     linkLabel: str(r.linkLabel, 60),
@@ -66,6 +70,8 @@ function page(raw) {
     nav: str(r.nav, 30),
     title: str(r.title, 120) || slug,
     kicker: str(r.kicker, 160),
+    stage: stage(r.stage),
+    updated: str(r.updated, 40),
     sections: arr(r.sections, 30).map(section).filter(Boolean),
   };
 }
