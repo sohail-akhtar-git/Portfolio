@@ -30,6 +30,8 @@ export function useYouTube({ tracks, playlistId }) {
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState("idle");
   const [title, setTitle] = useState("");
+  // Titles YouTube reports as songs play, for tracks listed without one: { videoId: title }
+  const [learned, setLearned] = useState({});
 
   const hasMusic = tracks.length > 0 || !!playlistId;
   const usePlaylist = tracks.length === 0 && !!playlistId;
@@ -61,7 +63,10 @@ export function useYouTube({ tracks, playlistId }) {
             onStateChange: (e) => {
               if (e.data === YT.PlayerState.PLAYING) {
                 setStatus("playing");
-                setTitle(usePlaylist ? e.target.getVideoData().title : tracks[i]?.title || "");
+                const video = e.target.getVideoData();
+                const listed = tracks.find((t) => t.youtubeId === video.video_id)?.title;
+                setTitle(listed || video.title || "");
+                if (video.video_id && video.title) setLearned((m) => (m[video.video_id] ? m : { ...m, [video.video_id]: video.title }));
               } else if (e.data === YT.PlayerState.PAUSED) {
                 setStatus("paused");
               } else if (e.data === YT.PlayerState.ENDED && !usePlaylist) {
@@ -121,5 +126,5 @@ export function useYouTube({ tracks, playlistId }) {
 
   useEffect(() => () => playerRef.current?.destroy?.(), []);
 
-  return { hostRef, hasMusic, index, status, title, playAt, toggle, step, stop };
+  return { hostRef, hasMusic, index, status, title, learned, playAt, toggle, step, stop };
 }

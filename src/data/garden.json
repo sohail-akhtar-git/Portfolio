@@ -9,6 +9,21 @@
     "livesIn": "Bengaluru",
     "fuel": "Chai & code"
   },
+  "focus": {
+    "title": "NoorTube",
+    "text": "",
+    "tasks": [
+      {
+        "title": "Recommendation system"
+      },
+      {
+        "title": "AI filter"
+      },
+      {
+        "title": "AI query blocker"
+      }
+    ]
+  },
   "room": {
     "learning": [
       {
@@ -63,7 +78,38 @@
     },
     "playlist": {
       "playlistId": "",
-      "tracks": []
+      "tracks": [
+        {
+          "title": "",
+          "artist": "",
+          "youtubeId": "iRdGFOT4NME"
+        },
+        {
+          "title": "",
+          "artist": "",
+          "youtubeId": "fZecaofxUBI"
+        },
+        {
+          "title": "",
+          "artist": "",
+          "youtubeId": "FCJ0WpBQi7I"
+        },
+        {
+          "title": "",
+          "artist": "",
+          "youtubeId": "6fdGBvxEit4"
+        },
+        {
+          "title": "",
+          "artist": "",
+          "youtubeId": "e4rx016m52k"
+        },
+        {
+          "title": "",
+          "artist": "",
+          "youtubeId": "qB0WQEUuDMM"
+        }
+      ]
     }
   },
   "pages": [

@@ -104,7 +104,7 @@ function Panel({ kind, onClose, player, room }) {
                 <li key={t.youtubeId}>
                   <button className={`track${player.index === i && player.status !== "idle" ? " track--on" : ""}`} onClick={() => player.playAt(i)}>
                     <span className="track-num">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="track-meta"><strong>{t.title}</strong><span>{t.artist}</span></span>
+                    <span className="track-meta"><strong>{t.title || player.learned[t.youtubeId] || `Track ${i + 1}`}</strong>{t.artist && <span>{t.artist}</span>}</span>
                     <span className="track-play" aria-hidden>{player.index === i && player.status === "playing" ? "❚❚" : "▶"}</span>
                   </button>
                 </li>
@@ -144,6 +144,53 @@ function IntroCard({ now, data }) {
   );
 }
 
+/* ── What I'm working on right now: shown when the garden opens ── */
+const TASK_ICON = { done: "✓", doing: "", todo: "" };
+
+function FocusCard({ focus, open, onToggle }) {
+  if (!focus.title) return null;
+  const withStatus = focus.tasks.filter((t) => t.status);
+  const done = focus.tasks.filter((t) => t.status === "done").length;
+  if (!open) {
+    return (
+      <button className="focus-pill" onClick={onToggle} aria-expanded="false">
+        <span className="fc-dot" aria-hidden /> Working on <strong>{focus.title}</strong>
+      </button>
+    );
+  }
+  return (
+    <aside className="focus-card" aria-label={`Currently working on ${focus.title}`}>
+      <header className="fc-head">
+        <span className="fc-live"><span className="fc-dot" aria-hidden /> Currently working on</span>
+        <button className="fc-close" onClick={onToggle} aria-label="Minimise" aria-expanded="true">–</button>
+      </header>
+      <h2 className="fc-title">{focus.title}</h2>
+      {focus.text && <p className="fc-text"><Inline text={focus.text} /></p>}
+      {focus.tasks.length > 0 && (
+        <>
+          <div className="fc-sub">
+            <span>Tasks</span>
+            {withStatus.length > 0 && <span>{done} of {focus.tasks.length} done</span>}
+          </div>
+          {withStatus.length > 0 && (
+            <div className="fc-bar" aria-hidden><span style={{ width: `${(done / focus.tasks.length) * 100}%` }} /></div>
+          )}
+          <ul className="fc-tasks">
+            {focus.tasks.map((t, i) => (
+              <li key={i} className={`fc-task fc-task--${t.status || "open"}`}>
+                <span className="fc-check" aria-hidden>{TASK_ICON[t.status] ?? ""}</span>
+                <span>{t.title}</span>
+                {t.status === "doing" && <em>in progress</em>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {focus.link && <a className="pc-link" href={focus.link} target="_blank" rel="noreferrer">Follow along ↗</a>}
+    </aside>
+  );
+}
+
 /* ── Pages ── */
 // "2026-12-04" → "4 Dec 2026"; anything else is shown as written
 function formatDate(s) {
@@ -176,8 +223,10 @@ export default function Garden() {
   const page = data.pages.find((p) => p.slug === route) ?? null;
   const reduced = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
 
-  const [entered, setEntered] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
+  // Nothing opens on load except the focus card; the intro card opens from "The room"
+  const [showIntro, setShowIntro] = useState(false);
+  const [focusOpen, setFocusOpen] = useState(true);
   const [mode, setMode] = useState(initialMode);
   const [panel, setPanel] = useState(null);
   const [catAwake, setCatAwake] = useState(false);
@@ -204,14 +253,6 @@ export default function Garden() {
     if (el && el.scrollWidth > el.clientWidth) el.scrollLeft = (el.scrollWidth - el.clientWidth) * 0.55;
   }, []);
 
-  const enter = async (withSound) => {
-    setEntered(true);
-    if (withSound) {
-      await ambience.current.start();
-      setSoundOn(true);
-    }
-  };
-
   const toggleSound = async () => {
     if (soundOn) {
       setSoundOn(false);
@@ -227,11 +268,12 @@ export default function Garden() {
     setTimeout(() => setCatAwake(false), 3500);
   }, []);
 
-  const trackTitle = player.title || (playlist.tracks[player.index]?.title ?? "");
+  const current = playlist.tracks[player.index];
+  const trackTitle = player.title || current?.title || (current && player.learned[current.youtubeId]) || (current ? `Track ${player.index + 1}` : "");
   const trackArtist = playlist.tracks[player.index]?.artist ?? "";
 
   return (
-    <div className={`garden garden--${mode}${entered ? " garden--in" : ""}${onPage ? " garden--page" : ""}`}>
+    <div className={`garden garden--in garden--${mode}${onPage ? " garden--page" : ""}${showIntro && !onPage ? " garden--intro" : ""}`}>
       <div className="scene-wrap" ref={wrapRef}>
         <Scene
           mode={mode}
@@ -253,20 +295,28 @@ export default function Garden() {
       <header className="hud-top">
         <a className="hud-back" href="../">← Portfolio</a>
         <div className="hud-right">
-          {nightRoom && (
-            <button className="hud-mode" onClick={() => setMode((m) => (m === "day" ? "night" : "day"))} aria-label={mode === "day" ? "Switch to night" : "Switch to day"}>
-              <span className={`mode-knob mode-knob--${mode}`} aria-hidden>{mode === "day" ? "☀" : "☾"}</span>
-            </button>
-          )}
-          <button className={`hud-sound${soundOn ? " on" : ""}`} onClick={toggleSound} aria-pressed={soundOn}>
-            <span className="eq" aria-hidden><i /><i /><i /></span>
-            <span className="hud-sound-label">{soundOn ? "Nature on" : "Nature off"}</span>
+          <button
+            className="hud-mode"
+            onClick={() => setMode((m) => (m === "day" ? "night" : "day"))}
+            disabled={!nightRoom}
+            title={nightRoom ? undefined : "The night painting hasn't been added yet"}
+            aria-label={mode === "day" ? "Switch to night" : "Switch to day"}
+          >
+            <span className={`mode-knob mode-knob--${mode}`} aria-hidden>{mode === "day" ? "☀" : "☾"}</span>
           </button>
         </div>
       </header>
 
       <nav className="side-nav" aria-label="Garden" ref={navRef}>
-        <a href="#/" onClick={() => setPanel(null)} className={!onPage ? "on" : ""} aria-current={!onPage ? "page" : undefined}>The room</a>
+        <a
+          href="#/"
+          onClick={() => { setPanel(null); setShowIntro((v) => (onPage ? true : !v)); }}
+          className={!onPage ? "on" : ""}
+          aria-current={!onPage ? "page" : undefined}
+          aria-expanded={!onPage ? showIntro : undefined}
+        >
+          The room
+        </a>
         {navPages.map((p) => (
           <a key={p.slug} href={`#/${p.slug}`} onClick={() => setPanel(null)} className={route === p.slug ? "on" : ""} aria-current={route === p.slug ? "page" : undefined}>
             {p.nav}
@@ -274,7 +324,7 @@ export default function Garden() {
         ))}
       </nav>
 
-      {!onPage && !panel && entered && (
+      {!onPage && !panel && showIntro && (
         <Anchored navRef={navRef} anchorKey="room" className="anchored--intro">
           <IntroCard now={now} data={data} />
         </Anchored>
@@ -286,12 +336,17 @@ export default function Garden() {
         </Anchored>
       )}
 
+      {!panel && <FocusCard focus={data.focus} open={focusOpen} onToggle={() => setFocusOpen((v) => !v)} />}
+
       {/* Mini player */}
       <div className="mini-player">
         <span className={`vinyl${musicOn ? " spin" : ""}`} aria-hidden />
         <button className="mp-meta" onClick={() => setPanel("playlist")}>
           <strong>{player.hasMusic ? (trackTitle || "My playlist") : "Waterfall & birdsong"}</strong>
           <span>{player.hasMusic ? (player.status === "error" ? "YouTube couldn't load" : trackArtist || "YouTube") : "The playlist is on its way"}</span>
+        </button>
+        <button className={`mp-nature${soundOn ? " on" : ""}`} onClick={toggleSound} aria-pressed={soundOn} title={soundOn ? "Nature sounds on" : "Nature sounds off"} aria-label="Nature sounds">
+          {soundOn ? <span className="eq" aria-hidden><i /><i /><i /></span> : <span className="mp-leaf" aria-hidden>🍃</span>}
         </button>
         <div className="mp-controls">
           <button onClick={() => player.step(-1)} disabled={!player.hasMusic} aria-label="Previous">⏮</button>
@@ -310,22 +365,6 @@ export default function Garden() {
 
       {panel && !onPage && <Panel kind={panel} onClose={() => setPanel(null)} player={player} room={room} />}
 
-      {!entered && (
-        <div className="gate">
-          <div className="gate-card">
-            <p className="gate-eyebrow">Sohail Akhtar · off the clock</p>
-            <h1>The garden</h1>
-            <p className="gate-copy">
-              The personal side. What I'm learning, what I'm building after hours, where I've been, and what's on repeat.
-            </p>
-            <div className="gate-actions">
-              <button className="gate-btn gate-btn--main" onClick={() => enter(true)}>Come in, with sound</button>
-              <button className="gate-btn" onClick={() => enter(false)}>Come in quietly</button>
-            </div>
-            <a className="gate-back" href="../">← Back to the portfolio</a>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

@@ -102,7 +102,8 @@
                 "properties": {
                   "title": {
                     "type": "string",
-                    "maxLength": 120
+                    "maxLength": 120,
+                    "description": "Optional. If empty, the title YouTube reports is shown once the song has played."
                   },
                   "artist": {
                     "type": "string",
@@ -168,6 +169,49 @@
             "type": "string",
             "maxLength": 40,
             "description": "Shown as 'Last tended …'. Use YYYY-MM-DD to get a formatted date."
+          }
+        }
+      }
+    },
+    "focus": {
+      "type": "object",
+      "description": "The 'Currently working on' card shown when the garden opens.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Project name."
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "One or two lines about it. Supports **bold**, *italic*, `code`, [links](https://...)."
+        },
+        "link": {
+          "$ref": "#/$defs/url"
+        },
+        "tasks": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "required": [
+              "title"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "status": {
+                "enum": [
+                  "todo",
+                  "doing",
+                  "done"
+                ],
+                "description": "Optional. With statuses the card shows progress; without, a plain list."
+              }
+            }
           }
         }
       }

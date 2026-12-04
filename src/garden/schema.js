@@ -3,6 +3,7 @@
 // and only allow safe link and image URLs. React escapes all text, and nothing here
 // is ever rendered as HTML.
 
+export const TASK_STATUS = ["todo", "doing", "done"];
 export const SECTION_TYPES = ["text", "list", "cards", "groups", "trail", "pairs", "gallery"];
 export const STAGES = ["seedling", "budding", "evergreen"];
 export const STAGE_LABEL = { seedling: "🌱 Seedling", budding: "🌿 Budding", evergreen: "🌳 Evergreen" };
@@ -80,6 +81,7 @@ export function normalize(raw) {
   const r = obj(raw);
   if (r.version !== 1) throw new Error("Unsupported garden data version");
   const p = obj(r.profile);
+  const f = obj(r.focus);
   const room = obj(r.room);
   const poster = obj(room.poster);
   const playlist = obj(room.playlist);
@@ -92,6 +94,15 @@ export function normalize(raw) {
       from: str(p.from, 80),
       livesIn: str(p.livesIn, 80),
       fuel: str(p.fuel, 80),
+    },
+    focus: {
+      title: str(f.title, 80),
+      text: str(f.text, 400),
+      link: safeUrl(f.link),
+      tasks: arr(f.tasks, 20)
+        .map((t) => obj(t))
+        .map((t) => ({ title: str(t.title, 120), status: TASK_STATUS.includes(t.status) ? t.status : "" }))
+        .filter((t) => t.title),
     },
     room: {
       learning: arr(room.learning, 12).map(item).filter(Boolean),
