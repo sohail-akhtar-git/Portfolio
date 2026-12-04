@@ -1,0 +1,489 @@
+{
+  "meta": {
+    "name": "Sohail Akhtar",
+    "title": "Android Developer",
+    "location": "Bangalore, India",
+    "tagline": "I build apps, break them confidently, fix them reluctantly, and ship them before anyone notices.",
+    "available": true,
+    "availabilitySlot": "July 2026",
+    "coffeeCount": 847,
+    "profilePic": "./src/assets/profile.webp",
+    "resume": "/assets/resume.pdf",
+    "introVideo": "https://test-videos.co.uk/vids/bigbuckbunny/mkv/1080/Big_Buck_Bunny_1080_10s_5MB.mkv"
+  },
+  "about": {
+    "origin": "Raxaul, Bihar",
+    "bio": [
+      "Started coding because curiosity won and common sense didn't even show up. I'm from Raxaul, Bihar \u2014 a border town where India and Nepal share a vibe and I can cross countries on a morning walk without a passport.",
+      "Android happened because Kotlin felt elegant, Java felt judgmental, and XML felt like suffering with rules. I've worked with enough APIs to know documentation is technically correct while still hiding the most important parts.",
+      "Currently an Android Developer at Juspay in Bangalore via Codingmart \u2014 trusted to ship features and experienced enough to be afraid of production outages."
+    ],
+    "extended": "Some projects shipped. Some stalled heroically. Some are permanently scheduled for 'refactor later'. That's not failure \u2014 that's an honest engineering career.",
+    "quote": "If it works, scales reasonably, and doesn't traumatize the next developer, it's acceptable.",
+    "quoteCite": "Engineering Philosophy (Subject to Change)",
+    "stats": [
+      {
+        "value": "1+",
+        "label": "Year of Shipping & Sweating"
+      },
+      {
+        "value": "20+",
+        "label": "Repos (Mostly Alive)"
+      },
+      {
+        "value": "\u221e",
+        "label": "Things I Pretend I'll Learn Soon"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "role": "Android Developer",
+      "company": "Juspay (via Codingmart)",
+      "period": "2024 \u2013 Present",
+      "type": "work",
+      "description": "Building production Android features for one of India's largest payment orchestration platforms. Real client requirements, real consequences, and enough Haskell in the codebase to keep things interesting.",
+      "tags": [
+        "Kotlin",
+        "Java",
+        "Payments",
+        "SDK",
+        "Agile"
+      ]
+    },
+    {
+      "role": "Full-Stack Intern",
+      "company": "Codingmart",
+      "period": "2024",
+      "type": "work",
+      "description": "Worked on real production features, caused minor chaos, fixed it, and finally understood why seniors obsess over logs. Shipped features used by real users who did not complain (much).",
+      "tags": [
+        "Android",
+        "Full-Stack",
+        "Production"
+      ]
+    },
+    {
+      "role": "Microsoft Learn Student Ambassador",
+      "company": "Microsoft",
+      "period": "2023",
+      "type": "work",
+      "description": "Taught technical concepts and mentored students. Learned the hard way that explaining things clearly exposes exactly what you don't actually know. Delivered workshops to 100+ students without setting anything on fire.",
+      "tags": [
+        "Mentoring",
+        "Workshops",
+        "Community"
+      ]
+    },
+    {
+      "role": "B.Tech \u2014 Computer Science",
+      "company": "Erode Sengunthar Engineering College",
+      "period": "2021 \u2013 2024",
+      "type": "education",
+      "description": "Started CS at a college Google doesn't autocomplete. Tried many languages, mastered none early on, and learned that pedigree matters less than what you can actually build.",
+      "tags": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "asia-pay-sdk",
+      "title": "Asia Pay SDK",
+      "description": "Production-grade Android payment SDK enabling secure Visa card tokenization. Built at Juspay across a 10+ engineer cross-functional team in a compliance-sensitive environment.",
+      "tags": [
+        "Kotlin",
+        "Android",
+        "Fintech",
+        "SDK",
+        "Visa"
+      ],
+      "year": 2024,
+      "link": "https://juspay.in/",
+      "image": "./src/assets/profile.webp",
+      "featured": true,
+      "detail": {
+        "type": "Company Project \u2014 Juspay",
+        "duration": "4 Months",
+        "role": "Android Developer",
+        "team": "10+ engineers across Android, iOS, Backend, QA, and Product",
+        "why": "Payments are high-risk systems. The goal was to build something secure, stable, and compliant \u2014 not flashy. Every decision had real financial consequence.",
+        "built": [
+          "Android SDK for secure Visa card tokenization",
+          "Encrypted API communication layer with retry and fallback mechanisms",
+          "Modular SDK architecture optimized for merchant integration",
+          "Compliance-aligned transaction handling flows"
+        ],
+        "improved": [
+          "Reduced merchant integration complexity through better abstraction",
+          "Strengthened reliability through robust error handling and edge case coverage",
+          "Ensured zero sensitive data storage on merchant devices"
+        ],
+        "learned": [
+          "Security is the foundation in fintech \u2014 not an afterthought",
+          "SDK API design must prioritize stability over cleverness",
+          "Cross-functional alignment is critical when the stakes are financial",
+          "Thorough testing prevents expensive production issues"
+        ]
+      }
+    },
+    {
+      "id": "iman-app",
+      "title": "Iman App",
+      "description": "A calm, ad-free Islamic app for prayer times, Quran reading, and daily spiritual tracking. Offline-first, built entirely solo with no commercial distractions by design.",
+      "tags": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Offline-First",
+        "Solo"
+      ],
+      "year": 2023,
+      "link": null,
+      "image": "./src/assets/profile.webp",
+      "featured": true,
+      "detail": {
+        "type": "Personal Project \u2014 Solo",
+        "duration": "Ongoing",
+        "role": "Developer, Designer, Maintainer",
+        "team": "Just me. All decisions, all consequences.",
+        "why": "Most spiritual apps prioritize ads and engagement metrics over the user. I wanted a respectful, distraction-free daily-use experience that earns trust rather than attention.",
+        "built": [
+          "Accurate global prayer time calculation system",
+          "Offline-first Quran reading experience with local caching",
+          "Jetpack Compose UI architecture built for daily-use clarity",
+          "Cloud sync and remote configuration support"
+        ],
+        "improved": [
+          "Removed all commercial distractions from the experience",
+          "Optimized performance for low-connectivity and budget device users",
+          "Simplified UX to support consistent, frictionless daily use"
+        ],
+        "learned": [
+          "Daily-use apps must earn user trust \u2014 not assume it",
+          "Offline-first architecture is a product decision, not just a technical one",
+          "Owning end-to-end development forces better decision-making",
+          "Clarity beats feature overload every time"
+        ]
+      }
+    },
+    {
+      "id": "emulator-detection",
+      "title": "Emulator Detection Engine",
+      "description": "Scoring-based zero-false-positive emulator detector for Android. No third-party libs. Pure native signals \u2014 QEMU pipes, kernel props, EGL renderer strings.",
+      "tags": [
+        "Java",
+        "Android",
+        "Security"
+      ],
+      "year": 2024,
+      "link": null,
+      "image": "./src/assets/profile.webp",
+      "featured": true,
+      "detail": {
+        "type": "Internal Tool \u2014 Juspay",
+        "duration": "2 Weeks",
+        "role": "Sole Developer",
+        "team": "Solo implementation, reviewed with senior engineers",
+        "why": "Fraud detection in payment systems requires knowing whether a device is real. Existing solutions either had false positives or required third-party dependencies \u2014 neither acceptable in a fintech context.",
+        "built": [
+          "Scoring-based detection system using weighted hardware signals",
+          "QEMU pipe file detection for emulator identification",
+          "Kernel property inspection (ro.kernel.qemu, ro.hardware.egl)",
+          "BlueStacks-specific signal detection via EGL renderer strings"
+        ],
+        "improved": [
+          "Achieved zero false positives on real devices including Samsung Galaxy A51",
+          "Eliminated third-party library dependency entirely",
+          "Made detection logic extensible for new emulator signals"
+        ],
+        "learned": [
+          "Hard signals beat heuristics when false positives have real cost",
+          "ADB-based empirical testing is the only reliable validation method",
+          "Security tooling requires a different quality bar than product features"
+        ]
+      }
+    },
+    {
+      "id": "sakugalens",
+      "title": "SakugaLens",
+      "description": "A reverse image search tool that identifies anime scenes from a single screenshot using computer vision. Built with OpenCV, Flask backend, and an optimized preprocessing pipeline.",
+      "tags": [
+        "Python",
+        "OpenCV",
+        "Flask",
+        "Computer Vision"
+      ],
+      "year": 2023,
+      "link": null,
+      "image": "./src/assets/profile.webp",
+      "featured": false,
+      "detail": {
+        "type": "Personal Project \u2014 Solo",
+        "duration": "2 Months",
+        "role": "Full-Stack Developer",
+        "team": "Solo",
+        "why": "Curiosity about image similarity and applied machine learning. Turned a question \u2014 'can I find this scene from just one frame?' \u2014 into a working system.",
+        "built": [
+          "Image similarity engine using OpenCV feature matching",
+          "REST API backend built with Flask",
+          "Anime metadata integration system",
+          "Optimized image preprocessing pipeline for performance"
+        ],
+        "improved": [
+          "Reduced compute load through smarter preprocessing strategies",
+          "Improved match accuracy via refined similarity scoring thresholds",
+          "Handled external API rate limits gracefully without user impact"
+        ],
+        "learned": [
+          "Computer vision systems are resource-intensive by default \u2014 optimization is not optional",
+          "Performance tuning is more impactful than model complexity",
+          "Backend and ML integration requires deliberate system design upfront"
+        ]
+      }
+    },
+    {
+      "id": "celebtwin",
+      "title": "CelebTwin",
+      "description": "Experimental facial similarity system exploring embeddings and responsible AI. TensorFlow-based pipeline with deliberate ethical guardrails designed in from day one.",
+      "tags": [
+        "Python",
+        "TensorFlow",
+        "AI",
+        "Research"
+      ],
+      "year": 2024,
+      "link": null,
+      "image": "./src/assets/profile.webp",
+      "featured": false,
+      "detail": {
+        "type": "Research Prototype \u2014 Solo",
+        "duration": "6 Weeks",
+        "role": "AI Developer",
+        "team": "Solo",
+        "why": "To understand facial recognition systems through practical implementation rather than theory alone \u2014 and to understand where the ethical boundaries are before they matter in production.",
+        "built": [
+          "Facial embedding pipeline using TensorFlow",
+          "Similarity scoring engine with configurable thresholds",
+          "Controlled evaluation environment with privacy constraints"
+        ],
+        "improved": [
+          "Improved similarity threshold calibration to reduce false matches",
+          "Designed ethical guardrails into the system architecture"
+        ],
+        "learned": [
+          "Dataset quality directly determines AI system quality",
+          "Threshold tuning changes system behavior more than model choice",
+          "Responsible AI design requires deliberate constraints \u2014 not afterthought disclaimers"
+        ]
+      }
+    },
+    {
+      "id": "friday-assistant",
+      "title": "Friday \u2014 Personal AI Assistant",
+      "description": "Local AI assistant using OpenClaw runtime with Gemini 2.5 Flash as daily driver and Claude Sonnet for complex tasks. Zero upfront cost architecture.",
+      "tags": [
+        "AI",
+        "Python",
+        "Gemini"
+      ],
+      "year": 2025,
+      "link": null,
+      "image": "./src/assets/profile.webp",
+      "featured": false,
+      "detail": {
+        "type": "Personal Project \u2014 Solo",
+        "duration": "Ongoing",
+        "role": "Developer",
+        "team": "Solo",
+        "why": "Wanted a personal AI assistant without paying for it. Designed around free tier constraints from the start \u2014 not as a limitation but as an architecture decision.",
+        "built": [
+          "Agent runtime using OpenClaw framework",
+          "Gemini 2.5 Flash integration as primary daily driver",
+          "Claude Sonnet fallback for complex reasoning tasks",
+          "Zero-cost local architecture with no persistent backend"
+        ],
+        "improved": [
+          "Minimized API calls through intelligent task routing",
+          "Built model switching logic based on task complexity"
+        ],
+        "learned": [
+          "Constraints produce better architecture than open budgets",
+          "Agent orchestration is harder than it looks in demos",
+          "Free tier limits force you to think about efficiency first"
+        ]
+      }
+    }
+  ],
+  "skills": [
+    {
+      "category": "Android Core",
+      "items": [
+        "Kotlin",
+        "Java",
+        "Jetpack Compose",
+        "XML"
+      ]
+    },
+    {
+      "category": "Cross Platform",
+      "items": [
+        "KMP",
+        "Flutter",
+        "Dart",
+        "React Native (Begnier)"
+      ]
+    },
+    {
+      "category": "Architecture",
+      "items": [
+        "MVVM",
+        "Clean Architecture",
+        "Repository Pattern"
+      ]
+    },
+    {
+      "category": "Async & Data",
+      "items": [
+        "Coroutines",
+        "Flow",
+        "Room",
+        "Retrofit"
+      ]
+    },
+    {
+      "category": "Backend & APIs",
+      "items": [
+        "Python",
+        "Flask",
+        "REST APIs",
+        "Spring Boot"
+      ]
+    },
+    {
+      "category": "Tools",
+      "items": [
+        "Git",
+        "Firebase",
+        "Docker",
+        "ADB"
+      ]
+    },
+    {
+      "category": "Exploring",
+      "items": [
+        "System Design",
+        "AI Agents",
+        "PostgreSQL"
+      ]
+    }
+  ],
+  "interests": [
+    {
+      "category": "Physical",
+      "items": [
+        "Boxing",
+        "Calisthenics",
+        "Fitness"
+      ]
+    },
+    {
+      "category": "Creative",
+      "items": [
+        "Cinematography",
+        "Korean Dramas",
+        "Hollywood Thrillers",
+        "Gaming"
+      ]
+    },
+    {
+      "category": "Bikes & Cars",
+      "items": [
+        "Hellcat",
+        "Royal Enfield",
+        "Harley Davidson",
+        "Vitpilen"
+      ]
+    },
+    {
+      "category": "Building",
+      "items": [
+        "AI Agents",
+        "Dev Tools",
+        "Side Projects",
+        "Computer Vision"
+      ]
+    }
+  ],
+  "contact": [
+    {
+      "label": "GitHub",
+      "handle": "@sohail-akhtar-git",
+      "url": "https://github.com/sohail-akhtar-git"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "Sohail Akhtar",
+      "url": "https://www.linkedin.com/in/sohail--akhtar"
+    },
+    {
+      "label": "Twitter",
+      "handle": "@sohail_akht",
+      "url": "https://twitter.com/sohail_akht"
+    },
+    {
+      "label": "Email",
+      "handle": "mcgsameeryt786@gmail.com",
+      "url": "mailto:mcgsameeryt786@gmail.com"
+    }
+  ],
+  "advice": [
+    "It works on my machine. Production can figure it out. \ud83d\udcbb",
+    "If it compiles, it's correct. If it runs, don't touch it. \u2699\ufe0f",
+    "Semicolons are optional. Bugs are not. \ud83d\udc1b",
+    "Version 1.0 is just a public apology. \ud83d\udd25",
+    "Code without tests is a confession. \ud83e\uddea",
+    "The UI looked fine. Then users showed up. \ud83d\udc40",
+    "Deleted code is the only code with zero bugs. \ud83d\uddd1\ufe0f",
+    "Real programmers start counting from 0 and judging from 1. \ud83d\udd22",
+    "Java and JavaScript have the same relationship as car and carpet. \ud83d\ude97",
+    "A feature is done when no one remembers why it exists. \ud83e\udd14",
+    "Documentation exists so future-you can feel betrayed by past-you. \ud83d\udcda",
+    "If it's hard to explain, it's bad design. If it's impossible, it's legacy. \ud83c\udfda\ufe0f",
+    "Copy-paste is faster than thinking. Until it isn't. \ud83d\udccb",
+    "The best error message is silence. The second best is Stack Overflow. \ud83e\udd2b",
+    "Git blame is how teams build trust. \ud83d\udd0d",
+    "Senior devs don't say 'my code'. They say 'our mess'. \ud83d\udc65",
+    "Experience is knowing when not to be clever. \ud83e\uddd8",
+    "Performance issues disappear when the demo ends. \ud83c\udfad",
+    "Edge cases are just normal cases you ignored. \u26a0\ufe0f",
+    "Every TODO comment is a lie with hope. \ud83c\udff7\ufe0f",
+    "Refactoring means rewriting code without admitting it. \ud83e\uddfc",
+    "If users didn't complain, it probably crashed quietly. \ud83d\udca5"
+  ],
+  "refusesToBuild": [
+    "\ud83d\udd13 hack your Instagram. I'm a developer, not a villain. (also it's illegal)",
+    "\ud83d\udc7b hack your ex's account. especially not that.",
+    "\ud83d\udda8\ufe0f fix your printer. nobody can. the printer wins. it always wins.",
+    "\ud83d\udc0c explain why your PC is slow. close the 47 Chrome tabs. you're welcome.",
+    "\u2615 fix the laptop you spilled coffee on. it's gone. grieve and move on.",
+    "\ud83d\udcf6 fix your WiFi. unplug it. wait 10 seconds. plug it back in. you just fixed it.",
+    "\ud83d\udd11 recover your forgotten password. that's not how any of this works.",
+    "\ud83d\udcdd build another todo app. the world has enough unfinished todo apps.",
+    "\ud83e\udd21 build your MLM's 'revolutionary' app idea. it's not revolutionary.",
+    "\ud83d\ude97 build an app that's 'just like Uber but for dog walks'. please stop.",
+    "\ud83d\udc8d your cousin's wedding website. for free. no.",
+    "\ud83c\udfa8 anything in Comic Sans. I will quit on the spot.",
+    "\ud83e\ude99 a crypto thing. any crypto thing. I don't want to hear it.",
+    "\ud83d\udcf1 an app in 3 days for a pitch tomorrow. time doesn't work like that."
+  ],
+  "buildLog": [
+    "Shipped the SDK to the client. Forgot to strip the debug logs. They saw everything. Every single print statement.",
+    "First client meeting. Told them their code was wrong. Directly. No softening. Senior dev pulled me aside after.",
+    "I ask the same question to ChatGPT, Gemini, and Claude. Then pick the answer I already wanted.",
+    "Built an emulator detection system. Tested it on a real device. The real device failed. Spent 3 days figuring out it was my own code.",
+    "Started a Spring Boot learning path. Phase 1 was a /health endpoint. It has been phase 1 for a while now.",
+    "Has a cinematic web series in pre-production. Has been in pre-production. Filming starts 'next weekend' since 2024.",
+    "Crossed into Nepal on a morning walk once. Still the most low-stakes deployment I've done.",
+    "Writes clean MVVM architecture at work. Goes home and writes Python scripts with zero structure and no comments.",
+    "Once fixed a production bug by restarting the service. Filed it as 'root cause identified and resolved'.",
+    "Has 20+ repos. Roughly 6 have a README. Two of those READMEs just say 'TODO'."
+  ]
+}
