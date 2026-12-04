@@ -213,6 +213,17 @@
               }
             }
           }
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Percent complete. If omitted and tasks have statuses, it's worked out from them (done / total)."
+        },
+        "launch": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Launch date. YYYY-MM-DD shows a formatted date with a countdown ('in 12 days', then 'Launched'); any other text (e.g. 'Q2 2027') is shown as written."
         }
       }
     }

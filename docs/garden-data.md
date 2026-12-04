@@ -21,7 +21,8 @@ The host must:
 
 | Field | Where it shows |
 |---|---|
-| `profile` | The card on the home screen |
+| `profile` | The intro card (opens from "The room") |
+| `focus` | The "Currently working on" card shown on load: `title`, `text`, `progress` (0–100; omit to work it out from task statuses), `launch` (`YYYY-MM-DD` adds a countdown, other text shows as written), `tasks` (`title`, optional `status`: `todo` / `doing` / `done`) |
 | `room.learning` | Book spines (first 4) and the "What I'm learning" panel |
 | `room.building` | The laptop's "What I'm building" panel; the first one is on the home card |
 | `room.poster` | Written on the wall poster |

@@ -99,6 +99,9 @@ export function normalize(raw) {
       title: str(f.title, 80),
       text: str(f.text, 400),
       link: safeUrl(f.link),
+      // 0–100, or null to work it out from task statuses
+      progress: typeof f.progress === "number" && isFinite(f.progress) ? Math.round(Math.min(100, Math.max(0, f.progress))) : null,
+      launch: str(f.launch, 40),
       tasks: arr(f.tasks, 20)
         .map((t) => obj(t))
         .map((t) => ({ title: str(t.title, 120), status: TASK_STATUS.includes(t.status) ? t.status : "" }))

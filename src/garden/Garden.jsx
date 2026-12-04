@@ -147,14 +147,31 @@ function IntroCard({ now, data }) {
 /* ── What I'm working on right now: shown when the garden opens ── */
 const TASK_ICON = { done: "✓", doing: "", todo: "" };
 
-function FocusCard({ focus, open, onToggle }) {
+// "2027-03-15" → { label: "15 Mar 2027", note: "in 101 days" | "today" | "Launched" };
+// any other text is shown as written
+function launchInfo(s, now) {
+  if (!s) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return { label: s, note: "" };
+  const day = new Date(`${s}T00:00:00`);
+  if (isNaN(day)) return { label: s, note: "" };
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((day - today) / 86400000);
+  const note = days > 1 ? `in ${days} days` : days === 1 ? "tomorrow" : days === 0 ? "today" : "Launched";
+  return { label: formatDate(s), note, past: days < 0 };
+}
+
+function FocusCard({ focus, open, onToggle, now }) {
   if (!focus.title) return null;
   const withStatus = focus.tasks.filter((t) => t.status);
   const done = focus.tasks.filter((t) => t.status === "done").length;
+  // An explicit percentage wins; otherwise work it out from the task statuses
+  const progress = focus.progress ?? (withStatus.length ? Math.round((done / focus.tasks.length) * 100) : null);
+  const launch = launchInfo(focus.launch, now);
   if (!open) {
     return (
       <button className="focus-pill" onClick={onToggle} aria-expanded="false">
         <span className="fc-dot" aria-hidden /> Working on <strong>{focus.title}</strong>
+        {progress !== null && <span className="fc-pill-pct">{progress}%</span>}
       </button>
     );
   }
@@ -166,15 +183,32 @@ function FocusCard({ focus, open, onToggle }) {
       </header>
       <h2 className="fc-title">{focus.title}</h2>
       {focus.text && <p className="fc-text"><Inline text={focus.text} /></p>}
+      {(progress !== null || launch) && (
+        <div className="fc-stats">
+          {progress !== null && (
+            <div className="fc-stat">
+              <span className="fc-stat-label">Complete</span>
+              <span className="fc-stat-value">{progress}<small>%</small></span>
+              <div className="fc-bar" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="Complete">
+                <span style={{ width: `${progress}%` }} />
+              </div>
+            </div>
+          )}
+          {launch && (
+            <div className="fc-stat">
+              <span className="fc-stat-label">{launch.past ? "Launched" : "Launch"}</span>
+              <span className="fc-stat-date">{launch.label}</span>
+              {launch.note && !launch.past && <span className="fc-stat-note">{launch.note}</span>}
+            </div>
+          )}
+        </div>
+      )}
       {focus.tasks.length > 0 && (
         <>
           <div className="fc-sub">
             <span>Tasks</span>
             {withStatus.length > 0 && <span>{done} of {focus.tasks.length} done</span>}
           </div>
-          {withStatus.length > 0 && (
-            <div className="fc-bar" aria-hidden><span style={{ width: `${(done / focus.tasks.length) * 100}%` }} /></div>
-          )}
           <ul className="fc-tasks">
             {focus.tasks.map((t, i) => (
               <li key={i} className={`fc-task fc-task--${t.status || "open"}`}>
@@ -336,7 +370,7 @@ export default function Garden() {
         </Anchored>
       )}
 
-      {!panel && <FocusCard focus={data.focus} open={focusOpen} onToggle={() => setFocusOpen((v) => !v)} />}
+      {!panel && <FocusCard focus={data.focus} open={focusOpen} onToggle={() => setFocusOpen((v) => !v)} now={now} />}
 
       {/* Mini player */}
       <div className="mini-player">
